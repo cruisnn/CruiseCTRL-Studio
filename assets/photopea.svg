@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+    <rect width="600" height="500" fill="#142c30"/>
+    <g transform="translate(300 250) scale(1 .57) rotate(42)">
+      <g transform="translate(105 105)">
+        <rect x="-153" y="-153" width="306" height="306" fill="#177977" stroke="#f3fff6" stroke-width="3"/>
+        <circle cx="56" cy="-50" r="57" fill="#ff764d"/>
+        <path fill="#269992" d="M-152 60L-47-58 58 83 153 6V152H-152Z"/>
+        <path fill="#154e58" d="M-152 87L-23 9 46 70 91 32 153 71V152H-152Z"/>
+      </g><g transform="translate(0 0)">
+        <rect x="-153" y="-153" width="306" height="306" fill="#9df7c8" stroke="#f3fff6" stroke-width="3"/>
+        <circle cx="56" cy="-50" r="57" fill="#ff764d"/>
+        <path fill="#269992" d="M-152 60L-47-58 58 83 153 6V152H-152Z"/>
+        <path fill="#154e58" d="M-152 87L-23 9 46 70 91 32 153 71V152H-152Z"/>
+      </g><g transform="translate(-105 -105)">
+        <rect x="-153" y="-153" width="306" height="306" fill="#ffdbb1" stroke="#f3fff6" stroke-width="3"/>
+        <circle cx="56" cy="-50" r="57" fill="#ff764d"/>
+        <path fill="#269992" d="M-152 60L-47-58 58 83 153 6V152H-152Z"/>
+        <path fill="#154e58" d="M-152 87L-23 9 46 70 91 32 153 71V152H-152Z"/>
+      </g>
+    </g></svg>

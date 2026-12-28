@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice">
+    <rect width="600" height="500" fill="#1b1326"/>
+    <g transform="translate(300 235)" fill="none" stroke-width="10">
+      <circle transform="rotate(0)" cx="56" r="18"
+        stroke="#ffa558" stroke-dasharray="32 12"/><circle transform="rotate(14)" cx="56" r="24"
+        stroke="#ffcf64" stroke-dasharray="37 12"/><circle transform="rotate(28)" cx="56" r="30"
+        stroke="#ff634b" stroke-dasharray="42 12"/><circle transform="rotate(42)" cx="56" r="36"
+        stroke="#ffa558" stroke-dasharray="47 12"/><circle transform="rotate(56)" cx="56" r="42"
+        stroke="#ffcf64" stroke-dasharray="52 12"/><circle transform="rotate(70)" cx="56" r="48"
+        stroke="#ff634b" stroke-dasharray="57 12"/><circle transform="rotate(84)" cx="56" r="54"
+        stroke="#ffa558" stroke-dasharray="62 12"/><circle transform="rotate(98)" cx="56" r="60"
+        stroke="#ffcf64" stroke-dasharray="67 12"/><circle transform="rotate(112)" cx="56" r="66"
+        stroke="#ff634b" stroke-dasharray="72 12"/><circle transform="rotate(126)" cx="56" r="72"
+        stroke="#ffa558" stroke-dasharray="77 12"/><circle transform="rotate(140)" cx="56" r="78"
+        stroke="#ffcf64" stroke-dasharray="82 12"/><circle transform="rotate(154)" cx="56" r="84"
+        stroke="#ff634b" stroke-dasharray="87 12"/><circle transform="rotate(168)" cx="56" r="90"
+        stroke="#ffa558" stroke-dasharray="92 12"/><circle transform="rotate(182)" cx="56" r="96"
+        stroke="#ffcf64" stroke-dasharray="97 12"/><circle transform="rotate(196)" cx="56" r="102"
+        stroke="#ff634b" stroke-dasharray="102 12"/><circle transform="rotate(210)" cx="56" r="108"
+        stroke="#ffa558" stroke-dasharray="107 12"/><circle transform="rotate(224)" cx="56" r="114"
+        stroke="#ffcf64" stroke-dasharray="112 12"/><circle transform="rotate(238)" cx="56" r="120"
+        stroke="#ff634b" stroke-dasharray="117 12"/><circle transform="rotate(252)" cx="56" r="126"
+        stroke="#ffa558" stroke-dasharray="122 12"/><circle transform="rotate(266)" cx="56" r="132"
+        stroke="#ffcf64" stroke-dasharray="127 12"/><circle transform="rotate(280)" cx="56" r="138"
+        stroke="#ff634b" stroke-dasharray="132 12"/><circle transform="rotate(294)" cx="56" r="144"
+        stroke="#ffa558" stroke-dasharray="137 12"/><circle transform="rotate(308)" cx="56" r="150"
+        stroke="#ffcf64" stroke-dasharray="142 12"/><circle transform="rotate(322)" cx="56" r="156"
+        stroke="#ff634b" stroke-dasharray="147 12"/><circle transform="rotate(336)" cx="56" r="162"
+        stroke="#ffa558" stroke-dasharray="152 12"/><circle transform="rotate(350)" cx="56" r="168"
+        stroke="#ffcf64" stroke-dasharray="157 12"/><circle transform="rotate(364)" cx="56" r="174"
+        stroke="#ff634b" stroke-dasharray="162 12"/>
+    </g>
+    <g fill="#fff7dc" font-family="monospace" font-size="23">
+      <text x="52" y="102">// strudel</text>
+      <text x="350" y="411">.slow(2)<tspan fill="#ffa558">▮</tspan></text>
+    </g></svg>

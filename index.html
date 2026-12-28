@@ -2,176 +2,145 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'none'; object-src 'none'; media-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio</title>
+<title>cruiseCTRL</title>
 <link rel="icon" href="data:,">
-<style>
-* {box-sizing:border-box}
-body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.4 var(--sans)}
-body,button,input,select,textarea {font-family:var(--sans)}
-button,select,textarea,a {color:inherit;font-size:inherit}
-button,a {touch-action:manipulation}
-button {cursor:pointer;padding:0;background:none;border:0;text-align:inherit}
-a {text-decoration:none}
-h1,h2,p,figure {margin:0}
-h1,h2 {font:400 1em/.97 var(--display);letter-spacing:-.06em}
-[hidden] {display:none!important}
-:focus-visible {outline:3px solid #245eda;outline-offset:3px}
-.wrap {width:min(92%,1536px);margin:auto}
-header,footer,.section-head,.nav,.actions,.word,.primary,.open,.outline {display:flex;align-items:center}
-header,footer,.section-head {justify-content:space-between}
-header {gap:4%;padding:30px 0;border-bottom:1px solid var(--ink)}
-.word {font-weight:700;font-size:clamp(23px,2.25vw,40px);letter-spacing:-.065em;line-height:1.03;overflow-wrap:anywhere}
-.word svg {color:var(--accent);width:1.27em;flex:none;margin-right:.29em}
-#tagline {font-size:clamp(14px,1.08vw,18px);max-width:37ch;line-height:1.3;letter-spacing:-.015em}
-.primary,.open,.outline {min-height:46px;justify-content:center;gap:20px;border-radius:4px;padding:0 19px;font-size:15px;font-weight:600;letter-spacing:-.02em}
-.primary,.open {background:var(--ink);color:var(--surface)}
-.primary,.open,.nav button,.outline {transition:background-color .15s,color .15s}
-.primary:hover,.open:hover {background:var(--accent)}
-header .primary {flex:none}
-svg {display:block;flex:none}
-.section-head {padding:21px 0 18px;gap:16px}
-.section-head h1,.kicker,footer,.nav span,.card-top,.serial {font:600 12px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase}
-.section-head h1,.kicker,.nav,.card-top {display:flex;align-items:center}
-.section-head h1:before,.card-top:before {content:"";width:9px;height:9px;background:var(--accent);margin-right:10px}
-.nav {gap:6px}
-.nav span {margin-right:12px;font-size:13px}
-.nav button {width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
-.nav button:hover,.outline:hover {background:var(--ink);color:var(--paper)}
-#feature {position:relative;isolation:isolate;display:grid;width:100%;align-items:center;aspect-ratio:2.6;min-height:365px;overflow:hidden;background:var(--art);color:#151618}
-#art {position:absolute;width:100%;height:100%;object-fit:cover;object-position:70% 50%;inset:0;z-index:-1}
-.copy {margin:4.7% 0 4.7% 5.2%;width:37%}
-.kicker {font-size:clamp(11px,1vw,16px);letter-spacing:.075em;gap:10px;flex-wrap:wrap}
-.kicker span+span:before {content:"/";margin-right:10px}
-#project {margin:.085em 0 .11em -.032em;font-size:clamp(82px,12.3vw,210px);line-height:.95}
-#project.long {font-size:clamp(55px,6.8vw,117px);margin:.25em 0 .22em -.03em}
-#summary {font-size:clamp(16px,1.38vw,23px);line-height:1.34;max-width:29ch;letter-spacing:-.018em}
-.open {width:max-content;margin-top:clamp(19px,2.3vw,42px);background:#161719;color:white}
-.open:hover {background:#383a40}
-#choices {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.55%;padding-top:19px}
-.choice {position:relative;display:flex;align-items:center;gap:clamp(10px,1.15vw,20px);border-top:2px solid var(--line);padding:15px 0 8px}
-.choice[aria-pressed=true] {border-color:var(--accent)}
-.choice:hover {border-color:var(--ink)}
-.choice canvas {width:32%;aspect-ratio:1.45;display:block}
-.choice strong {display:block;font-size:clamp(16px,1.35vw,23px);line-height:1.14;letter-spacing:-.035em}
-.serial {display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-.choice[aria-pressed=true] .serial {color:var(--accent)}
-#brief {margin:clamp(44px,6vw,105px) 0 54px;border-top:1px solid var(--ink);padding-top:clamp(30px,3vw,62px);display:grid;grid-template-columns:1fr 1fr;gap:7%;scroll-margin-top:12px}
-#brief h2 {font-size:clamp(44px,5.1vw,90px);margin-bottom:16px}
-#brief p {max-width:48ch;color:var(--muted)}
-.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:27px}
-label {font-size:14px;font-weight:600;display:block}
-select,textarea {display:block;font:400 16px/1.35 var(--sans);border:1px solid var(--muted);border-radius:3px;background:var(--surface);width:100%;padding:12px;margin-top:6px}
-textarea {resize:vertical;min-height:84px}
-.wide {grid-column:1/-1}
-.card {padding:clamp(20px,2.5vw,40px);background:var(--surface);border:1px solid var(--line);align-self:stretch;display:flex;flex-direction:column}
-.card-top {padding-bottom:18px;border-bottom:1px solid var(--ink);overflow-wrap:anywhere}
-.card-top:before {flex:none}
-#output {white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(16px,1.24vw,21px);line-height:1.6;flex:1;padding:21px 0 28px;user-select:all}
-.actions {gap:10px;flex-wrap:wrap}
-.outline {border:1px solid var(--ink);gap:10px}
-#status {min-height:1.5em;margin-top:10px;font-size:14px}
-footer {border-top:1px solid var(--ink);padding:13px 0 23px;gap:15px;font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-footer a {display:flex;align-items:center;min-height:44px;white-space:nowrap}
-@media(max-width:980px) {
-  #tagline {max-width:30ch;font-size:13px}
-  #feature {min-height:330px}
-  .copy {width:42%}
-  .choice canvas {width:30%}
-  #brief {gap:4%}
-  .fields {gap:12px}
-  .choice strong {font-size:15px}
-  #art {object-position:21% center}
-}
-@media(max-width:760px) {
-  header {padding:20px 0;flex-wrap:wrap;row-gap:15px}
-  #tagline {order:3;max-width:100%;font-size:14px}
-  .primary,.open,.outline {min-height:44px;padding:0 14px;gap:12px;font-size:14px}
-  #choices {grid-template-columns:1fr 1fr;gap:12px 18px}
-  .choice {padding:10px 0 2px}
-  .choice canvas {max-width:78px}
-  #brief {display:block}
-  .card {margin-top:24px}
-}
-@media(max-width:640px) {
-  .wrap {width:90%}
-  header {column-gap:6px}
-  .word {font-size:clamp(18px,5.05vw,28px)}
-  header .primary {padding:0 11px;gap:7px;font-size:13px}
-  .section-head {padding:12px 0}
-  .section-head h1,.nav span {font-size:11px}
-  .nav span {margin-right:3px}
-  #feature {display:flex;flex-direction:column;align-items:stretch;aspect-ratio:auto;min-height:0}
-  #art {position:static;order:2;height:auto;width:100%;aspect-ratio:1.65;object-position:right bottom}
-  .copy {width:auto;margin:0;padding:26px 6% 0}
-  #project {font-size:clamp(78px,20vw,115px)}
-  #project.long {font-size:clamp(44px,10.8vw,68px)}
-  #summary {max-width:32ch;font-size:16px}
-  .open {margin-top:17px}
-  #choices {gap:12px;padding-top:15px}
-  .choice {gap:9px;align-items:flex-start}
-  .choice canvas {width:32%;aspect-ratio:1.12;object-fit:cover}
-  .serial {font-size:10px;margin:0 0 3px}
-  .choice strong {font-size:15px}
-  .actions>* {flex:auto}
-}
-@media(max-width:370px) {
-  .word svg {display:none}
-  .word {font-size:17px}
-  .fields {grid-template-columns:1fr}
-  .choice strong {font-size:14px}
-  .nav {gap:3px}
-}
-@media(prefers-reduced-motion:reduce) {* {transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 <script id="brand" type="application/json">{
-  "name": "CruiseCTRL Studio",
-  "tagline": "Independent design studio for brands, websites and interactive experiences.",
+  "name": "cruiseCTRL",
+  "suffix": "CTRL",
+  "tagline": "Brand, web & interactive design.",
   "palette": {
-    "paper": "#faf8f4",
-    "ink": "#17191e",
-    "muted": "#555c63",
-    "accent": "#b8422f",
-    "surface": "#ffffff",
-    "line": "#cccac3"
+    "paper": "#f8f8f5",
+    "ink": "#17181a",
+    "accent": "#dc272d",
+    "muted": "#585b60",
+    "line": "#d3d4cf",
+    "surface": "#ffffff"
   },
   "typography": {
-    "display": "Georgia, 'Times New Roman', serif",
-    "sans": "Arial, Helvetica, sans-serif",
-    "mono": "'Courier New', monospace"
+    "sans": "Inter, Arial, sans-serif",
+    "mono": "Consolas, 'Courier New', monospace"
   }
 }</script>
 </head>
-<body id="top">
-<div class="wrap">
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="dismiss" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+</svg>
+<div class="page">
 <header>
-  <div class="word"><svg viewBox="0 0 38 26" aria-hidden="true"><path fill="currentColor" d="M0 25 12 1h7L7 25zm10 0L22 1h7L17 25zm10 0L32 1h6L27 25z"/></svg><span id="studio"></span></div>
-  <p id="tagline"></p>
-  <a class="primary" href="#brief">Start a brief <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M5 16h11V5" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
+  <div>
+    <h1><button id="studio" title="Play or stop the painter. Esc stops it." aria-describedby="sceneHelp">cruise<span>CTRL</span></button></h1>
+    <span class="sr" id="sceneHelp">Play or stop the painter. Press Escape to stop.</span>
+    <p id="tagline">Brand, web &amp; interactive design.</p>
+  </div>
+  <button id="start" class="primary" aria-haspopup="dialog">Start a brief <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </header>
+<canvas id="miniatures" aria-hidden="true"></canvas>
 <main>
 <section aria-labelledby="work">
-  <div class="section-head">
-    <h1 id="work">Selected work</h1>
-    <div class="nav">
-      <span id="count"></span>
-      <button type="button" aria-label="Previous project" id="prev"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
-      <button type="button" aria-label="Next project" id="next"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
-    </div>
+  <div class="heading">
+    <h2 id="work">Selected work</h2>
+    <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6 17 3-7 7-3Z"/></svg><span>Click for details</span></p>
   </div>
-  <div id="feature" aria-live="polite" aria-atomic="true">
-    <canvas id="art" width="1600" height="640" aria-hidden="true"></canvas>
-    <div class="copy">
-      <div class="kicker"><span id="type"></span><span id="state"></span></div>
-      <h2 id="project"></h2>
-      <p id="summary"></p>
-      <a class="open" id="visit" target="_blank" rel="noopener noreferrer">Visit project <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></a>
-      <button class="open" id="use" type="button">Use in brief <span aria-hidden="true">↘</span></button>
-    </div>
+  <div class="grid">
+    <article data-project="Hank">
+      <button class="demo hank" aria-label="Hank details" aria-expanded="false" aria-controls="hank-info">
+        <img src="assets/hank.jpg" alt="" class="guitar">
+        <img src="assets/hank.svg" alt="" class="signature">
+        <canvas class="model" aria-hidden="true"></canvas>
+        <span class="blurb" id="hank-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Hank</strong>Build a setlist, isolate the guitar part and loop tricky bars while following the tab.</span>
+      </button>
+      <div class="caption"><h3>Hank</h3><a href="https://cruisnn.github.io/Hank/" target="_blank" rel="noopener noreferrer" aria-label="View now — Hank">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p>Guitar practice</p></div>
+    </article>
+    <article data-project="Snags">
+      <button class="demo snags" aria-label="Snags details" aria-expanded="false" aria-controls="snags-info">
+        <span class="set">
+          <span class="aerial"></span>
+          <span class="cabinet"></span>
+          <span class="face">
+            <span class="glass"><img alt="" src="assets/snags.svg"></span>
+            <span class="tuning"><i></i><i></i><b></b><em></em></span>
+          </span>
+          <span class="feet"></span>
+        </span>
+        <span class="blurb" id="snags-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Snags</strong>Six-channel interactive retro TV homepage for Snags.</span>
+      </button>
+      <div class="caption"><h3>Snags</h3><a href="https://cruisnn.github.io/snags/" target="_blank" rel="noopener noreferrer" aria-label="View now — Snags">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Interactive TV</p></div>
+    </article>
+    <article data-project="Slop Store">
+      <button class="demo slop" aria-label="Slop Store details" aria-expanded="false" aria-controls="slop-info">
+        <img src="assets/slop.svg" class="store-logo" alt="">
+        <span class="deck">
+          <span data-app="Hydra" data-pos="0"><img src="assets/hydra-vj.svg" alt=""><b>Hydra</b></span>
+          <span data-app="Photopea" data-pos="1"><img src="assets/photopea.svg" alt=""><b>Photopea</b></span>
+          <span data-app="Strudel" data-pos="2"><img src="assets/strudel-repl.svg" alt=""><b>Strudel</b></span>
+        </span>
+        <span class="pager"><svg aria-hidden="true"><use href="#next"/></svg><span>01 / 03</span><svg aria-hidden="true"><use href="#next"/></svg></span>
+        <span class="blurb" id="slop-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Slop Store</strong>Browse nine creative apps. Edit a beat or build a flowchart on the cover, then open the app.</span>
+      </button>
+      <div class="caption"><h3>Slop Store</h3><a href="https://cruisnn.github.io/slop-store/" target="_blank" rel="noopener noreferrer" aria-label="View now — Slop Store">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Interactive app catalogue</p></div>
+    </article>
+    <article data-project="DESK R11">
+      <button class="demo desk" data-step="0" aria-label="DESK R11 details" aria-expanded="false" aria-controls="desk-info">
+        <span class="desk-name"><img alt="" src="assets/desk.svg">DESK R11</span>
+        <span class="stations"><img alt="" src="assets/review.webp"><img alt="" src="assets/fix.webp"><img alt="" src="assets/verify.webp"></span>
+        <span class="check"><b>Mismatch</b><span>12 × $49 ≠ $540</span></span>
+        <span class="blurb" id="desk-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>DESK R11</strong>Trace each finding to the original passage, check the evidence and verify your correction.</span>
+      </button>
+      <div class="caption"><h3>DESK R11</h3><a href="https://cruisnn.github.io/desk-r11/" target="_blank" rel="noopener noreferrer" aria-label="View now — DESK R11">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Document review</p></div>
+    </article>
+    <article data-project="Love of Powder">
+      <button class="demo powder" aria-label="Love of Powder details" aria-expanded="false" aria-controls="powder-info">
+        <img class="piste" src="assets/downhill.jpg" alt="">
+        <span class="cable"></span>
+        <img class="chair" src="assets/lift.svg" alt="">
+        <img class="snow-mark" src="assets/powder-wordmark.png" alt="">
+        <span class="blurb" id="powder-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Love of Powder</strong>Scan your lift pass, pick a trail and ski down to the lodge to collect a resort glass.</span>
+      </button>
+      <div class="caption"><h3>Love of Powder</h3><button id="ride" aria-label="Ride the Love of Powder chairlift">Ride<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z" fill="currentColor" stroke="none"/></svg></button><p>Alpine skiing game</p></div>
+    </article>
+    <article data-project="PCSK/Jarvis">
+      <div class="desktop-preview">
+        <button class="demo jarvis" aria-label="PCSK/Jarvis details" aria-expanded="false" aria-controls="jarvis-info">
+          <span class="jarvis-name">PCSK/Jarvis</span><span class="jarvis-state" aria-hidden="true">Preview</span>
+          <span class="monitor" aria-hidden="true">
+            <svg class="network" viewBox="0 0 320 120">
+              <g stroke-width="2"><path stroke="#5eead4" d="M70 49H120Q135 49 135 30V24H216"/><path stroke="#9db7ff" d="M70 49H216"/><path stroke="#d0a2ff" d="M70 49H120Q135 49 135 69V90H216"/></g>
+              <g fill="#10192e"><rect x="22" y="26" width="64" height="46" rx="10" stroke="#85baff"/><rect x="202" y="10" width="94" height="27" rx="8" stroke="#5eead4"/><rect x="202" y="43" width="94" height="27" rx="8" stroke="#9db7ff"/><rect x="202" y="76" width="94" height="27" rx="8" stroke="#d0a2ff"/></g>
+              <g fill="#f4f7ff" stroke="none" text-anchor="middle"><text x="54" y="56">PC</text><text x="249" y="30">Cloud</text><text x="249" y="63">Tablet</text><text x="249" y="96">GPU</text></g>
+              <circle class="signal" cx="121" cy="49" r="4" fill="#cffaff" stroke="none"/>
+            </svg>
+            <span class="screen-lock"><svg><use href="#lock"/></svg>Locked</span>
+          </span>
+          <span class="keybed" aria-hidden="true"></span>
+          <span class="blurb" id="jarvis-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>PCSK/Jarvis</strong>Switch to a warmer, larger display from the couch, cut the keyboard lights or lock the PC.</span>
+        </button>
+        <div class="dock" role="group" aria-label="Simulated desktop shortcuts">
+          <button data-toggle="bed" aria-pressed="false" aria-label="Bed Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Bed Mode</button>
+          <button data-toggle="keys" aria-pressed="false" aria-label="Key Lights Off"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Key Lights Off</button>
+          <button data-toggle="off" aria-pressed="false" aria-label="Screen Off"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M4 2l16 19"/></svg>Screen Off</button>
+          <button data-toggle="lock" aria-pressed="false" aria-label="Lock PC"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg>Lock PC</button>
+        </div>
+      </div>
+      <div class="caption"><h3>PCSK/Jarvis</h3><button id="reset-desktop" aria-label="Reset PCSK/Jarvis preview">Reset</button><p>Desktop shortcuts</p></div>
+      <span class="sr" role="status" id="desktop-status"></span>
+    </article>
   </div>
-  <div id="choices" role="group" aria-label="Choose a project"></div>
+  <span id="previewStatus" class="sr" role="status"></span>
 </section>
-<section id="brief" aria-labelledby="brief-title" tabindex="-1">
+
+</main>
+</div>
+<dialog id="brief" aria-labelledby="brief-title">
+<button class="close" aria-label="Close brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+<div class="brief-body">
   <div>
     <h2 id="brief-title">Project brief</h2>
     <p>Pick a starting point and tell us what success looks like. Copy the brief or share it with your team.</p>
@@ -192,293 +161,12 @@ footer a {display:flex;align-items:center;min-height:44px;white-space:nowrap}
     </div>
     <p id="status" role="status"></p>
   </div>
-</section>
-</main>
-<footer><span id="credit"></span><a href="#top">Back to top ↑</a></footer>
+
 </div>
-<script>
-"use strict";
-const $ = id => document.getElementById(id);
-const fields = $("fields").elements;
-
-function applyBrand(brand) {
-  for (const [key,value] of Object.entries({...brand.palette,...brand.typography})) {
-    document.documentElement.style.setProperty("--"+key,value);
-  }
-  document.title = $("studio").textContent = brand.name;
-  $("credit").textContent = brand.name + "  /  v0.1";
-  $("tagline").textContent = brand.tagline;
-  updateBrief();
-}
-function updateBrief() {
-  $("output").textContent = [
-    "Project brief for " + $("studio").textContent,
-    "",
-    "Project: " + fields.service.value,
-    "Goal: " + (fields.goal.value.trim() || "To be agreed"),
-    "Reference: " + fields.reference.value,
-    "Budget (AUD): " + fields.budget.value,
-    "Timing: " + fields.timing.value
-  ].join("\n");
-  $("status").textContent = "";
-}
-$("fields").addEventListener("input",updateBrief);
-$("fields").addEventListener("submit",event=>event.preventDefault());
-$("copy").onclick = async () => {
-  const text = $("output").textContent;
-  try {
-    await navigator.clipboard.writeText(text);
-    $("status").textContent = "Brief copied.";
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents($("output"));
-    const selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-    let ok = false;
-    try {ok = document.execCommand("copy")} catch {}
-    if (ok) selection.removeAllRanges();
-    $("status").textContent = ok ? "Brief copied." : "Brief selected. Use your device’s Copy command.";
-  }
-};
-function saveBrief() {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([$("output").textContent],{type:"text/plain;charset=utf-8"}));
-  link.download = "project-brief.txt";
-  link.click();
-  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
-  $("status").textContent = "Text file ready to share.";
-}
-if (!navigator.share) $("share").textContent = "Save .txt";
-$("share").onclick = async () => {
-  if (!navigator.share) return saveBrief();
-  try {
-    await navigator.share({title:"Project brief",text:$("output").textContent});
-    $("status").textContent = "Brief shared.";
-  } catch (error) {
-    if (error.name === "AbortError") $("status").textContent = "Sharing cancelled.";
-    else saveBrief();
-  }
-};
-
-
-// Original print illustrations. Each uses the same 1600 x 640 drawing space.
-function paint(canvas, item, thumbnail=false) {
-  const c = canvas.getContext("2d");
-  const scale = canvas.height/640;
-  c.scale(scale,scale);
-  if (thumbnail) c.translate(-640,0);
-  const fill = (colour,x,y,w,h,r=0) => {
-    c.fillStyle=colour;
-    c.beginPath(); c.roundRect(x,y,w,h,r); c.fill();
-  };
-  function dot(colour,x,y,r) {
-    c.fillStyle=colour;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
-  }
-  function shape(colour,path) {
-    c.fillStyle=colour;c.fill(new Path2D(path));
-  }
-  function line(colour,width,x,y,u,v) {
-    c.strokeStyle=colour;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke();
-  }
-  function grad(x,y,u,v,...colours) {
-    const g=c.createLinearGradient(x,y,u,v);
-    colours.forEach((colour,i)=>g.addColorStop(i/(colours.length-1),colour));
-    return g;
-  }
-  function shadow(blur,dx=0,dy=0,colour="#24150e60") {
-    c.shadowColor=colour;c.shadowBlur=blur*scale;
-    c.shadowOffsetX=dx*scale;c.shadowOffsetY=dy*scale;
-  }
-  const clear = ()=>shadow(0,0,0,"transparent");
-  const black="#151719", cream="#fff5d9";
-  const metal=grad(0,-95,0,102,"#41444a","#fffefa","#b8b3a5","#ece8da","#777c81","#343537","#fffdf3","#9a978d");
-  function screw(x,y,r=5) {
-    dot("#141415",x,y,r+1);
-    dot(grad(x-r,y-r,x+r,y+r,"#fff","#63605a","#ddd"),x,y,r);
-    line("#191c1e",1.4,x-r*.64,y+r*.5,x+r*.64,y-r*.5);
-  }
-  fill(item.colour,0,0,1600,640);
-  c.save();
-  if (item.art==="guitar") {
-    c.translate(1025,425);
-    c.rotate(-.54);
-    const body="M-365 0 C-372 -249 -238 -356 -43 -288 C50 -255 102 -218 231 -265 C350 -312 439 -256 363 -207 C320 -182 224 -207 207 -129 Q202 -91 262 -62 L266 65 C231 96 198 134 248 171 C289 202 343 169 355 212 C370 276 251 293 184 263 C93 228 43 223 -66 279 C-268 381 -363 232 -365 0Z";
-    shadow(34,16,28,"#611b124d");
-    c.save();c.translate(0,19);shape("#7c5537",body);c.restore();clear();
-    for (let n=14;n>=0;n-=2) {
-      c.save();c.translate(0,n);
-      shape(n?grad(-330,30,210,207,"#d1ae72","#ebd7a6","#af8550","#ecd49b"):grad(-218,-270,210,290,"#fffdef","#f4e9cc","#f6eddb","#dfc897"),body);
-      c.restore();
-    }
-    c.strokeStyle="#fffce4";c.lineWidth=4;c.stroke(new Path2D(body));
-    c.save();c.clip(new Path2D(body));
-    for (let j=-210;j<250;j+=3) line("#98602d09",1,-399,j,390,j+15);
-    c.restore();
-    // Lacquered pickguard and mounting hardware.
-    const guard="M-92 -124 Q-78 -186 19 -174 C103 -163 137 -180 186 -204 Q220 -219 192 -183 Q160 -122 220 -86 L245 -66 L245 81 Q141 132 219 214 Q237 236 199 221 C120 173 86 198 2 221 Q-211 273 -216 181 C-218 109 -92 143 -92 67Z";
-    shadow(9,1,6);shape("#776c59",guard);clear();
-    c.translate(0,-4);shape(grad(80,-200,44,275,"#3e4143","#171919","#0c0d0f","#282928"),guard);
-    c.strokeStyle="#fdf5dc";c.lineWidth=3;c.stroke(new Path2D(guard));
-    for(const [x,y] of [[-74,-129],[23,-161],[166,-179],[186,-97],[201,91],[164,190],[-12,210],[-194,177],[-114,133]]) screw(x,y);
-    // Maple neck, rosewood fingerboard and frets.
-    shadow(13,0,9);fill("#764022",208,-69,780,148,9);clear();
-    fill("#e0ae67",205,-69,780,140,9);
-    fill(grad(205,-65,205,65,"#432d27","#6b4939","#4b3128","#271c16"),210,-65,780,130,7);
-    for(let n=-60;n<65;n+=3) line("#f5b55e18",1,210,n,960,n+Math.sin(n)*7);
-    let fret=232;
-    for(let j=0;j<16;j++) {
-      const gap=31*1.065**j;
-      fill("#110d0b",fret,-65,6,130);fill(metal,fret,-65,4,130);
-      if ([1,3,6,8,10,13].includes(j)) dot(cream,fret+gap/2,0,8);
-      if(j===5) for(const y of [-29,29]) dot(cream,fret+gap/2,y,7);
-      fret+=gap;
-    }
-    // Two chrome pickups.
-    for(const x of [-10,139]) {
-      shadow(9,4,6);fill("#080809",x-41,-95,82,190,10);clear();
-      fill("#d7ccb2",x-35,-85,70,170,10);
-      fill(metal,x-32,-82,64,164,9);
-      fill("#ffffff55",x-31,-79,4,155,3);
-      for(let j=0;j<6;j++) screw(x+14,j*21-52,5);
-      screw(x,-90,4);screw(x,90,4);
-    }
-    shadow(12,3,8);fill("#34312c",-159,-78,70,156,10);clear();
-    fill(metal,-159,-80,66,155,9);
-    for(let j=0;j<6;j++) {
-      const y=j*21-52;
-      fill("#2e302f",-150,y-10,52,20,3);
-      fill(grad(0,y-9,0,y+9,"#696969","#f1eee6","#565452"),-149,y-9,49,18,3);
-      screw(-140,y,4);
-      line("#08080977",3,-130,y+4,985,y*.84+5);
-      line("#3b3430",3.6-j*.38,-130,y,985,y*.84);
-      line("#f7ebcf",2.6-j*.36,-130,y-1,985,y*.84-1);
-    }
-    for(const [x,y] of [[-124,178],[-24,154],[73,124]]) {
-      shadow(9,5,7);dot("#0c0d0d",x,y,33);clear();
-      dot(grad(x-32,y-24,x+28,y+27,"#948d7b","#fff9e4","#af9d75"),x,y,30);
-      for(let j=0;j<32;j++) {
-        const a=j*Math.PI/16;
-        line("#554737",1.2,x+Math.cos(a)*24,y+Math.sin(a)*24,x+Math.cos(a)*30,y+Math.sin(a)*30);
-      }
-      dot("#e9dcb8",x,y,23);dot(cream,x-2,y-3,20);
-      line(black,3,x+4,y-7,x+11,y-16);
-    }
-    c.save();c.translate(-258,71);c.rotate(-.64);
-    fill(metal,-32,-69,64,138,32);dot(black,0,0,19);dot("#bcb9b2",0,0,14);dot(black,0,0,10);
-    screw(0,51);screw(0,-51);c.restore();
-  } else if (item.art==="flow") {
-    // Interleaved ribbons in two contrasting inks.
-    c.translate(1190,320);c.rotate(-.37);
-    for(let i=0;i<28;i++) {
-      const offset=i*13;
-      c.beginPath();c.moveTo(-495+offset,-590);
-      c.bezierCurveTo(-515+offset,210,105+offset,-290,109+offset,101);
-      c.bezierCurveTo(115+offset,376,-440+offset,140,-445+offset,600);
-      c.lineWidth=14;c.strokeStyle=i%2?"#124536":"#fff6dd";c.stroke();
-    }
-    dot("#ff622b",132,-144,102);
-  } else if (item.art==="book") {
-    c.translate(1090,312);c.rotate(-.22);
-    for(let i=0;i<7;i++){
-      c.save();c.rotate((i-3)*.148);c.translate((i-3)*30,0);
-      shadow(20,8,15);fill(["#182861","#ea4f33","#fbdb53","#3b36b1","#b9e5a7","#faf3e3","#3425ac"][i],-235,-275,470,550,10);clear();
-      if(i===6) {
-        fill("#f6efe5",-214,-279,18,555);
-        for(let j=15;j>=1;j--) {
-          const r=j*13;
-          dot(j%2?"#ff8c51":"#3425ac",30,0,r);
-          c.translate(4,0);
-        }
-      }
-      c.restore();
-    }
-  } else {
-    c.translate(1090,315);c.rotate(.19);
-    shadow(22,9,18);fill("#2b302c",-250,-332,530,692);c.rotate(-.29);
-    fill("#fffaf0",-260,-345,520,690);clear();
-    fill(black,-201,-252,270,25);fill(black,-201,-212,186,25);
-    for(let i=0;i<16;i++) {
-      if(i===7) continue;
-      if(i===3 || i===10) fill("#ffd746",-207,-132+i*26,303,22);
-      fill(black,-200,-125+i*26,i%5===0?284:i%5===1?323:396,6);
-    }
-    c.strokeStyle="#ce3727";c.lineWidth=5;c.beginPath();c.ellipse(-48,-41,188,29,-.03,0,Math.PI*2);c.stroke();
-    c.save();c.translate(199,18);c.rotate(.46);
-    shadow(9,5,6);fill("#ca3526",-15,-295,30,520);clear();
-    fill("#ff7151",-12,-295,9,520);shape("#e3b881","M-15 225H15L0 291Z");shape(black,"M-4 274H4L0 291Z");c.restore();
-  }
-  c.restore();
-  c.resetTransform();
-  // A fine, deterministic grain keeps the flat colours close to a screen print.
-  const pixels=c.getImageData(0,0,canvas.width,canvas.height);
-  let seed=7;
-  for(let y=0;y<canvas.height;y++) {
-    const strength=.67*Math.min(1,y/72);
-    const end=(y+1)*canvas.width*4;
-    for(let i=y*canvas.width*4;i<end;i+=4) {
-      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
-      const grain=((seed>>>27)-15)*strength;
-      for(let j=i;j<i+3;j++) pixels.data[j]+=grain;
-    }
-  }
-  c.putImageData(pixels,0,0);
-}
-
-const projects = [
-  {name:"Hank",type:"Music app",art:"guitar",colour:"#ff613b",url:"https://cruisnn.github.io/Hank/",
-   description:"A guitar practice room in your browser. Pick a loop and play along."},
-  {name:"Snags",type:"Business AI",art:"flow",colour:"#a8d9bd",url:"https://cruisnn.github.io/snags-demo/",
-   description:"Choose a bottleneck, the tools you use and your team size. Snags drafts a rollout plan with a cost range."},
-  {name:"The Slop Store",type:"Storefront",art:"book",colour:"#c3adfa",url:"https://cruisnn.github.io/slop-store/",
-   description:"Browse nine creative web apps. Edit a beat or sketch a flowchart on the cover, then open the full app."},
-  {name:"Review Desk",type:"Document tool",art:"paper",colour:"#f4ca53",url:"https://cruisnn.github.io/review-desk/",
-   description:"A document reviewer that pairs each finding with the exact passage behind it."}
-];
-const number = n=>String(n).padStart(2,"0");
-let active = 0;
-function selectProject(index) {
-  active = (index+projects.length)%projects.length;
-  const item = projects[active];
-  $("count").textContent = number(active+1)+" / "+number(projects.length);
-  $("project").textContent = item.name;
-  $("project").classList.toggle("long",item.name.length>7);
-  $("summary").textContent = item.description;
-  $("type").textContent = item.type;
-  $("state").textContent = item.url ? "Live" : "Preview";
-  $("visit").hidden = !item.url;
-  if(item.url) $("visit").href=item.url;
-  else $("visit").removeAttribute("href");
-  $("use").hidden = Boolean(item.url);
-  $("feature").style.setProperty("--art",item.colour);
-  paint($("art"),item);
-  Array.from($("choices").children).forEach((b,i)=>b.setAttribute("aria-pressed",String(i===active)));
-}
-projects.forEach((project,i)=>{
-  fields.reference.add(new Option(project.name));
-  const button=document.createElement("button");
-  button.type="button";
-  button.className="choice";
-  button.innerHTML='<canvas width="232" height="160" aria-hidden="true"></canvas><span><span class="serial"></span><strong></strong></span>';
-  button.querySelector("strong").textContent=project.name;
-  button.querySelector(".serial").textContent=number(i+1)+" / "+(project.url?"Live":"Preview");
-  button.onclick=()=>selectProject(i);
-  $("choices").append(button);
-  paint(button.firstChild,project,true);
-});
-$("prev").onclick=()=>selectProject(active-1);
-$("next").onclick=()=>selectProject(active+1);
-$("use").onclick=()=>{
-  fields.reference.value=projects[active].name;
-  updateBrief();
-  fields.goal.focus();
-  $("brief").scrollIntoView();
-};
-selectProject(0);
-applyBrand(JSON.parse($("brand").textContent));
-if(location.protocol==="https:" || location.protocol==="http:") {
-  fetch("./brand.json").then(r=>r.json()).then(applyBrand).catch(()=>{ /* Keep the embedded edition offline. */ });
-}
-</script>
+</dialog>
+<script src="assets/instrument.js"></script>
+<script src="guitar.js"></script>
+<script src="studio.js"></script>
+<script src="moments.js"></script>
 </body>
 </html>
