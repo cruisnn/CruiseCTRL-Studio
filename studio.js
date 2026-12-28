@@ -250,11 +250,6 @@ function mountTile(article) {
   draw();
 }
 document.querySelectorAll("[data-project]").forEach(mountTile);
-if(!document.getElementById("embedded-preview")){
-  const extra=document.createElement("script");
-  extra.src="./locked.js";
-  document.body.append(extra);
-}
 $("start").onclick=()=>{
   $("brief").showModal();
   $("brief").scrollTop=0;
