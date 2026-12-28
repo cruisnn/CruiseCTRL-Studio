@@ -1,0 +1,17 @@
+{
+  "name": "CruiseCTRL Studio",
+  "tagline": "Independent design studio for brands, websites and interactive experiences.",
+  "palette": {
+    "paper": "#faf8f4",
+    "ink": "#17191e",
+    "muted": "#555c63",
+    "accent": "#b8422f",
+    "surface": "#ffffff",
+    "line": "#cccac3"
+  },
+  "typography": {
+    "display": "Georgia, 'Times New Roman', serif",
+    "sans": "Arial, Helvetica, sans-serif",
+    "mono": "'Courier New', monospace"
+  }
+}
