@@ -1,0 +1,40 @@
+.art-cstack{background:#111338;letter-spacing:normal}
+.art-cstack svg{overflow:visible}
+.art-cstack .buddy :is(.happy,.boost,.badge){display:none}
+.art-cstack[data-mode="stage"] .cs-card{pointer-events:auto}
+@media (hover:hover){
+  .art-cstack[data-mode="stage"] .cs-card:not(.front):hover{transform:translateY(-2.8cqw) rotate(var(--rot)) scale(var(--size))}
+}
+.art-cstack .cs-sky, .art-cstack .cs-deck, .art-cstack .cs-sky>svg{position:absolute;inset:0;width:100%;height:100%}
+.art-cstack .cs-deck{perspective:1100px}
+.art-cstack .cs-card{position:absolute;width:37.5%;aspect-ratio:5/7;margin:-26.25% 0 0 -18.75%;transform:rotate(var(--rot)) scale(var(--size));border-radius:6%;transition:transform .46s cubic-bezier(.2,.82,.24,1),left .46s cubic-bezier(.2,.82,.24,1),top .46s cubic-bezier(.2,.82,.24,1)}
+.art-cstack .turn{display:block;width:100%;height:100%;position:relative;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .13s ease-out}
+.art-cstack .print{position:absolute;inset:0;overflow:hidden;border-radius:6.4% / 4.6%;box-shadow:0 .5cqw .2cqw #060522,0 1.8cqw 3cqw #04041e99;isolation:isolate}
+.art-cstack .print>svg{width:100%;height:100%}
+.art-cstack .front .print{box-shadow:0 0 0 .28cqw #151334,0 .5cqw .1cqw #16113d,0 2cqw 3.8cqw #070725bb,0 0 3.8cqw #9fefff7a}
+.art-cstack .cs-card{transition-property:transform,left,top,opacity}
+.art-cstack .cs-card.front{cursor:zoom-in}
+.art-cstack.enlarged .front{cursor:zoom-out}
+.art-cstack.enlarged .cs-card:not(.front){opacity:.17}
+.art-cstack.enlarged .cs-sky{opacity:.32}
+.art-cstack .cs-sky{transition:opacity .3s}
+.art-cstack .print:after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:.64;
+background:repeating-linear-gradient(114deg,#ff709c00 0%,#ff708c90 6%,#ffea7090 9%,#64fffaaa 12%,#7789ff77 15%,#eaaaef30 19%,#ffaaa100 25%) var(--foil,48%) 50% / 180% 160%;
+mask-image:radial-gradient(ellipse 49% 40% at 50% 44%,transparent 45%,#0007 80%,#000 99%);transition:background-position .16s}
+.art-cstack .shine, .art-cstack .prism{position:absolute;inset:0;pointer-events:none}
+.art-cstack .prism{opacity:.69;mix-blend-mode:color-dodge;mask-image:radial-gradient(ellipse 46% 43% at 50% 43%,transparent 28%,#0005 58%,black 90%);
+ background:repeating-linear-gradient(122deg,#782452 0%,#735721 6%,#175d56 12%,#16469d 18%,#6323a3 24%,#782452 30%) var(--foil,48%) 50% / 240% 180%;
+ transition:background-position .2s}
+.art-cstack .shine{opacity:.67;mix-blend-mode:screen;background:
+ radial-gradient(ellipse at var(--px,22%) var(--py,16%),#ffffffe0,transparent 26%),
+ linear-gradient(118deg,transparent 24%,#fcfca106 34%,#a2edff66 39%,#ffffffb8 40%,#fff4a733 43%,#ff90ea25 48%,transparent 55%) var(--sx,66%) 50% / 235% 190%;
+ mask-image:radial-gradient(ellipse at 50% 42%,#0001 8%,#0008 42%,black 78%);transition:background-position .22s}
+.art-cstack .cs-card:not(.front) .shine{opacity:.38}
+
+
+@media (prefers-reduced-motion:reduce){
+  .art-cstack *,.art-cstack *::before,.art-cstack *::after{transition:none!important;animation:none!important}
+  .art-cstack .turn{transform:none!important}
+  .art-cstack[data-mode="stage"] .cs-card:not(.front):hover{transform:rotate(var(--rot)) scale(var(--size))}
+}
+.stage-in:has(.art-cstack) .stage-links{order:0}

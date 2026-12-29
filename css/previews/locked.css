@@ -1,28 +1,2 @@
-/* A short motion on each shelf reveals what the illustrated object does. */
-.art-cstack{background:radial-gradient(ellipse at 30% 46%,#11534e,#072729 62%,#031719)}
-.cs-layer{color:#a8e8d9}
-.cs-layer text{font:650 26px Inter,Arial,sans-serif;letter-spacing:-.04em}
-.cs-shelf,.cs-items,.cs-pop,.cs-fan,.cs-glass,.cs-pointer{transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.cs-shelf{transition-property:transform,opacity}
-.cs-current{color:#f5fff6}
-.cs-current .cs-shelf{transform:translateX(var(--slide,0px)) scale(1.045)}
-.cs-current .cs-items{transform:translateY(-2px)}
-.cs-current .cs-pop{transform:translateY(-5px)}
-.cs-current .cs-fan{transform:translateX(7px) rotate(4deg)}
-.cs-check{stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .28s ease-out}
-.cs-current .cs-check{stroke-dashoffset:0}
-.cs-current .cs-glass{transform:translate(-10px,-4px) rotate(-4deg)}
-.cs-current .cs-pointer{transform:translate(17px,4px)}
-.cs-focus .cs-layer:not(.cs-lifted) .cs-shelf{opacity:.36}
-.cs-focus .cs-layer:not(.cs-lifted){color:#8ac3b5}
-@media (prefers-reduced-motion:reduce){
-  .art-cstack *{transition:none!important}
-}
-.cs-lifted .cs-shelf{transform:scale(1.1)}
-.cs-lifted .cs-pop{transform:translateY(-6px)}
-.cs-lifted:first-of-type .cs-pop{transform:translateY(-3px)}
 .art-spooly{background:#0b1020}
 .art-spooly canvas{position:absolute;inset:0;width:100%;height:100%}
-
-/* Keep the explorer link above the long description on narrow screens. */
-.stage-in:has(.art-cstack) .stage-links{order:0}
