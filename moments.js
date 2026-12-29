@@ -99,57 +99,54 @@
       }
     });
   }
-  // The jamb masks the painter and his kit as they cross the threshold.
-  // Draw the swinging panel after the character so it closes in front of him.
+  // The unpainted part of the arch is the page itself. As the invisible
+  // panel swings away its projected width shrinks to reveal the black opening.
+  const threshold=13; // The carried toolbox extends 10.6 units ahead of him.
   function doorway(t,enter,exit,person){
     const arriving=t<8;
     const mirrored=rail&&!arriving;
-    const edge=arriving?enter-11:exit+(mirrored?11:-11);
+    const edge=arriving?enter-threshold:exit+(mirrored?threshold:-threshold);
     const clock=arriving?t:16-t;
     const gap=(edge-person)*(mirrored?-1:1);
-    const open=span(clock,-.48,-.06)*(1-span(gap,9,23));
-    const scale=span(clock,-.73,-.49)*(1-span(clock,2.28,2.6));
+    const open=span(clock,-.58,-.10)*(1-span(gap,10,24));
+    const panel=cos(open*PI/2);
     const local=fn=>{
       ctx.save();
       ctx.translate(edge,0);
-      ctx.scale((mirrored?-1:1)*scale,scale);
+      if(mirrored)ctx.scale(-1,1);
       fn();
       ctx.restore();
     };
-    if(scale>0)local(()=>{
-      rect(ink,-18,-27,19,27);
-      rect("#394552",-16.6,-25.5,16,25.5);
-      rect("#16202b",-15,-24,15,24);
-      line("#899398",.9,-18,0,-18,-27,1,-27);
-      line("#927947",1.3,-19,-.6,1,-.6);
-    });
-    ctx.save();
-    if(clock<1.9){
+    if(open>0)local(()=>{
+      function arch(width){
+        ctx.moveTo(-width,0);
+        ctx.ellipse(-width/2,-19,width/2,8,0,PI,2*PI);
+        ctx.lineTo(0,0);
+        ctx.closePath();
+      }
       ctx.beginPath();
-      ctx.rect(mirrored?edge:edge-900,-80,900,90);
-      ctx.clip();
-    }
+      arch(16);
+      if(panel>.001){
+        ctx.clip();
+        arch(16*panel);
+      }
+      ctx.fillStyle="#000";
+      ctx.fill("evenodd");
+    });
+    // Occlude the painter, ladder and toolbox beyond the far edge.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(mirrored?edge:edge-900,-80,900,90);
+    ctx.clip();
     return ()=>{
       ctx.restore();
-      if(!scale)return;
-      local(()=>{
-        const angle=open*PI*.69,dx=-16*cos(angle),dy=2.3*sin(angle);
-        path([0,0,dx,dy,dx,-25-dy,0,-25]);
-        ctx.closePath();
-        ctx.fillStyle=dx>0?"#db9527":"#ffca4e";ctx.fill();
-        ctx.strokeStyle=ink;ctx.lineWidth=1.1;ctx.stroke();
-        line("#81531a",.7,dx*.8,-15,dx*.8,-22,dx*.2,-22,dx*.2,-15,dx*.8,-15);
-        circle(ink,dx*.8,-11,1.35);
-        circle("#ffebaa",dx*.8-.35,-11.35,.42);
-        line(ink,1.4,.2,-26,.2,0);
-        if(!arriving&&gap>=12&&gap<=25){
-          const reach=span(gap,12,19)*(1-span(gap,22,25));
-          const wrist=mix(-gap+2,Math.min(-gap+9,dx*.8),reach);
-          const level=mix(-8,-11,reach);
-          line(shirt,2.1,-gap,-11.5,-gap+2.7,-9.6);
-          line(skin,1.7,-gap+2.7,-9.6,wrist,level);
-          circle(ink,wrist,level,1.05);
-        }
+      if(!arriving&&gap>=12&&gap<=25)local(()=>{
+        const reach=span(gap,12,19)*(1-span(gap,22,25));
+        const wrist=mix(-gap+2,Math.min(-gap+9,-16*panel),reach);
+        const level=mix(-8,-11,reach);
+        line(shirt,2.1,-gap,-11.5,-gap+2.7,-9.6);
+        line(skin,1.7,-gap+2.7,-9.6,wrist,level);
+        circle(ink,wrist,level,1.05);
       });
     };
   }
@@ -180,6 +177,7 @@
   function paint(seconds){
     const t=seconds-.75;
     clear();
+    if(t<=-.58||t>=16.58)return;
     if(rail){mendRule(t);return}
     const arrival=span(t,0,2.45),exit=span(t,13.3,16);
     const sit=span(t,2.62,3.06)*(1-span(t,4.8,5.18));
@@ -242,16 +240,22 @@
     unit=parseFloat(styles.fontSize)*.73/32;
     baseline=word.querySelector("i").getBoundingClientRect().top+scrollY;
     origin=letter.left+6.55*unit;
+    const header=document.querySelector("header").getBoundingClientRect();
+    const stop=(document.getElementById("start")?.getBoundingClientRect().left??header.right)-8;
     if(rail){
-      baseline=document.querySelector("header").getBoundingClientRect().bottom+scrollY;
-      origin=width*(.36+.28*doorSeed);
+      baseline=header.bottom+scrollY;
+      origin=mix(header.left,stop,.42+.16*doorSeed);
+      railStart=Math.min(86+doorSeed*45,(stop-origin)/unit-44);
+      railEnd=Math.min(125-doorSeed*38,(origin-header.left)/unit-32);
+    }else{
+      // Keep the hinge inside the measured gap, even on small phones.
+      const space=Math.max(1,stop-origin);
+      unit=Math.min(unit,space/(38+40-threshold));
+      const room=Math.min(153,space/unit-38+threshold);
+      const near=Math.min(49,room);
+      run=mix(near,room,doorSeed);
+      returnRun=mix(near,room,1-doorSeed);
     }
-    const stop=document.getElementById("start")?.getBoundingClientRect().left??width;
-    const room=Math.max(49,Math.min(153,(stop-origin-5)/unit-38));
-    run=49+(room-49)*doorSeed;
-    returnRun=49+(room-49)*(1-doorSeed);
-    railStart=Math.min(86+doorSeed*45,(width-origin)/unit-48);
-    railEnd=Math.min(125-doorSeed*38,origin/unit-32);
     canvas.style.width=width+"px";
     canvas.style.height=Math.ceil(baseline+2)+"px";
     canvas.width=Math.ceil(width*dpi);
