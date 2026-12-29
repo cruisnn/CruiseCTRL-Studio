@@ -102,7 +102,64 @@ document.addEventListener("click",event=>{
 document.addEventListener("keydown",event=>{
   if(event.key==="Escape")closeDetails();
 });
-if(matchMedia("(hover: none)").matches)document.querySelector(".hint span").textContent="Tap for details";
+const touchScreen=matchMedia("(hover: none)");
+if(touchScreen.matches)document.querySelector(".hint span").textContent="Swipe to play · Tap for info";
+
+// Show the gesture once per tile. Stagger neighbours and stop as soon as the user takes over.
+const introductions=new Map();
+const visibility=new IntersectionObserver(entries=>{
+  let delay=0;
+  for(const entry of entries){
+    const intro=introductions.get(entry.target);
+    if(!intro)continue;
+    if(entry.intersectionRatio>=.45){
+      intro.start(delay);
+      delay+=340;
+    }else if(intro.started)intro.stop();
+  }
+},{threshold:.45});
+function stopIntros(){
+  for(const intro of introductions.values())intro.stop();
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopIntros()});
+reduced.addEventListener("change",stopIntros);
+$("start").addEventListener("click",stopIntros);
+
+function introduce(article,tile,sample){
+  if(!touchScreen.matches||reduced.matches)return;
+  let timer=0,frame=0;
+  function stop(){
+    clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    visibility.unobserve(tile);
+    introductions.delete(tile);
+    article.removeEventListener("pointerdown",stop,true);
+    article.removeEventListener("keydown",stop,true);
+    if(frame)sample(1);
+  }
+  const intro={
+    started:false,
+    stop,
+    start(delay){
+      if(this.started)return;
+      this.started=true;
+      timer=setTimeout(()=>{
+        const start=performance.now();
+        function tick(now){
+          const t=Math.max(0,(now-start)/2380);
+          if(t>=1||document.hidden||reduced.matches){stop();return}
+          sample(t);
+          frame=requestAnimationFrame(tick);
+        }
+        frame=requestAnimationFrame(tick);
+      },delay);
+    }
+  };
+  article.addEventListener("pointerdown",stop,true);
+  article.addEventListener("keydown",stop,true);
+  introductions.set(tile,intro);
+  visibility.observe(tile);
+}
 
 function mountLift(tile){
   const ride=$("ride");
@@ -187,7 +244,8 @@ function mountTile(article) {
   const guitar=tile.classList.contains("hank");
   const store=tile.classList.contains("slop");
   const desk=tile.classList.contains("desk");
-  if(tile.classList.contains("powder"))mountLift(tile);
+  const lift=tile.classList.contains("powder");
+  if(lift)mountLift(tile);
   if(tile.classList.contains("jarvis"))mountDesktop(tile);
   if(!article.hasAttribute("data-locked"))fields.reference.add(new Option(name));
   let x=0,y=0,raf=0,index=0;
@@ -198,11 +256,11 @@ function mountTile(article) {
     tile.style.setProperty("--lean",x*5+"deg");
     tile.dataset.x=x.toFixed(3);
     if(guitar)model.renderPose?.(x,y);
-    if(store){
+    if(store && tile.dataset.step!==String(index)){
       tile.querySelectorAll(".deck>span").forEach((card,i)=>card.dataset.pos=(i+3-index)%3);
       tile.querySelector(".pager span").textContent="0"+(index+1)+" / 03";
     }
-    if(desk){
+    if(desk && tile.dataset.step!==String(index)){
       tile.querySelector(".check b").textContent=checks[index][0];
       tile.querySelector(".check span").textContent=checks[index][1];
     }
@@ -232,14 +290,42 @@ function mountTile(article) {
   }
   tile.addEventListener("pointerenter",hover);
   tile.addEventListener("pointermove",hover);
-  tile.addEventListener("pointerleave",()=>pose(0,0,0));
+  tile.addEventListener("pointerleave",event=>{
+    if(event.pointerType!=="touch")pose(0,0,0);
+  });
+  let touch=null,swiped=false;
+  tile.addEventListener("pointerdown",event=>{
+    if(!event.isPrimary)return;
+    swiped=false;
+    if(event.pointerType==="touch"){
+      touch={id:event.pointerId,x:event.clientX,y:event.clientY};
+    }
+  });
+  tile.addEventListener("pointermove",event=>{
+    if(!touch||touch.id!==event.pointerId)return;
+    const dx=event.clientX-touch.x,dy=event.clientY-touch.y;
+    if(!swiped){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
+      if(Math.abs(dy)>=Math.abs(dx)){touch=null;return}
+      swiped=true;
+    }
+    if(tile===expanded)return;
+    tile.scrub?.(dx);
+    follow(event);
+  });
+  function release(event){
+    if(touch?.id===event.pointerId)touch=null;
+  }
+  tile.addEventListener("pointerup",release);
+  tile.addEventListener("pointercancel",release);
   tile.addEventListener("keydown",event=>{
     if(!event.defaultPrevented && tile!==expanded && (event.key==="ArrowLeft"||event.key==="ArrowRight")){
       event.preventDefault();
       step(event.key==="ArrowLeft"?-1:1);
     }
   });
-  tile.onclick=()=>{
+  tile.onclick=event=>{
+    if(swiped && event.detail){swiped=false;return}
     const wasOpen=expanded===tile;
     closeDetails();
     if(wasOpen)return;
@@ -248,6 +334,13 @@ function mountTile(article) {
     tile.setAttribute("aria-describedby",tile.getAttribute("aria-controls"));
   };
   draw();
+  introduce(article,tile,t=>{
+    if(t===1){pose(0,0,0);return}
+    const arc=Math.sin(Math.PI*t);
+    const yaw=lift ? .684-1.45*arc*arc : .92*arc*Math.sin(2*Math.PI*t);
+    const stage=t<.18||t>.93 ? 0 : t<.51 ? 1 : 2;
+    pose(yaw,-.42*arc,store||desk ? stage : 1);
+  });
 }
 document.querySelectorAll("[data-project]").forEach(mountTile);
 $("start").onclick=()=>{

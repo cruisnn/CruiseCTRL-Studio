@@ -25,24 +25,10 @@
       ctx.restore();
     };
     mountTile(card);
-    let touch=null,swiped=false;
-    button.addEventListener("pointerdown",e=>{
-      swiped=false;
-      if(e.pointerType==="touch")touch=[e.clientX,state.offset];
-    });
-    button.addEventListener("pointermove",e=>{
-      if(!touch||e.pointerType!=="touch"||button===expanded)return;
-      const dx=e.clientX-touch[0];
-      if(Math.abs(dx)<6&&!swiped)return;
-      swiped=true;
-      if(render===chart)state.offset=Math.max(0,Math.min(64,Math.round(touch[1]-dx*.34)));
-      button.renderPreview(limit(dx/65),-.7);
-    });
-    for(const evt of ["pointerup","pointercancel"])button.addEventListener(evt,()=>{touch=null});
-    button.addEventListener("click",e=>{
-      if(swiped&&e.detail){swiped=false;e.stopImmediatePropagation()}
-    },true);
     if(render===chart){
+      let origin=state.offset;
+      button.addEventListener("pointerdown",e=>{if(e.isPrimary)origin=state.offset});
+      button.scrub=dx=>{state.offset=Math.max(0,Math.min(64,Math.round(origin-dx*.34)))};
       function shift(amount){
         const offset=Math.max(0,Math.min(64,state.offset+amount));
         if(offset===state.offset||button===expanded)return false;
