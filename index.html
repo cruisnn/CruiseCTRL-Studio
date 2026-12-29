@@ -3,171 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src 'none'; object-src 'none'; media-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; form-action 'none'">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Brand, web &amp; interactive design.">
+<meta name="theme-color" content="#f8f8f5">
 <title>cruiseCTRL</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
-<script id="brand" type="application/json">{
-  "name": "cruiseCTRL",
-  "suffix": "CTRL",
-  "tagline": "Brand, web & interactive design.",
-  "palette": {
-    "paper": "#f8f8f5",
-    "ink": "#17181a",
-    "accent": "#dc272d",
-    "muted": "#585b60",
-    "line": "#d3d4cf",
-    "surface": "#ffffff"
-  },
-  "typography": {
-    "sans": "Inter, Arial, sans-serif",
-    "mono": "Consolas, 'Courier New', monospace"
-  }
-}</script>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/previews/hank.css">
+<link rel="stylesheet" href="css/previews/snags.css">
+<link rel="stylesheet" href="css/previews/slop.css">
+<link rel="stylesheet" href="css/previews/desk.css">
+<link rel="stylesheet" href="css/previews/powder.css">
+<link rel="stylesheet" href="css/previews/jarvis.css">
+<link rel="stylesheet" href="css/previews/locked.css">
+<script src="js/boot.js"></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
-  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-  <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
-  <symbol id="dismiss" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.5 5.5l13 13M5.5 18.5l13-13"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9.5v5h3.6l4.9 4V5.500l-4.900 4Z"/><path class="wave" d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a7.800 7.800 0 0 1 0 11"/><path class="mute" d="m16 9.500 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.500" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.500" y="8.500" width="12" height="12" rx="2"/><path d="M15.500 5.500v-2h-12v12h2"/></symbol>
 </svg>
+
 <div class="page">
-<header>
-  <div>
-    <h1><button id="studio" title="Play or stop the painter. Esc stops it." aria-describedby="sceneHelp">cruise<span>CTRL</span></button></h1>
-    <span class="sr" id="sceneHelp">Play or stop the painter. Press Escape to stop.</span>
-    <p id="tagline">Brand, web &amp; interactive design.</p>
+<header class="top">
+  <h1><button id="studio" type="button" title="Play or stop the painter. Esc stops it." aria-describedby="studio-help">cruise<span>CTRL</span><i></i></button></h1>
+  <span class="sr" id="studio-help">Play or stop the painter. Press Escape to stop.</span>
+  <p id="tagline">Brand, web &amp; interactive design.</p>
+  <div class="tools" role="group" aria-label="Page controls">
+    <button id="palette-open" class="tool" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" aria-label="Commands, Ctrl K" title="Commands"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="keys" aria-hidden="true"><kbd data-mod>Ctrl</kbd><kbd>K</kbd></span></button>
+    <button id="sound" class="tool" type="button" aria-pressed="false" aria-label="Sound" title="Turn sound on"><svg class="i" aria-hidden="true"><use href="#i-sound"/></svg></button>
+    <button id="theme" class="tool" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg></button>
   </div>
-  <button id="start" class="primary" aria-haspopup="dialog">Start a brief <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  <button id="start" class="solid" type="button" aria-haspopup="dialog">Start a brief</button>
 </header>
-<canvas id="miniatures" aria-hidden="true"></canvas>
+<canvas id="miniatures" width="0" height="0" aria-hidden="true"></canvas>
+
 <main>
 <section aria-labelledby="work">
   <div class="heading">
     <h2 id="work">Selected work</h2>
-    <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 3 6 17 3-7 7-3Z"/></svg><span>Click for details</span></p>
+    <p class="readout" aria-hidden="true"><span class="idle mouse">Hover to play · click to open</span><span class="idle touch">Drag to play · tap to open</span></p>
   </div>
+  <!-- Each tile shows a title and a kind. The words in its template are shown when the tile is opened. -->
   <div class="grid">
-    <article data-project="Hank">
-      <button class="demo hank" aria-label="Hank details" aria-expanded="false" aria-controls="hank-info">
-        <img src="assets/hank.jpg" alt="" class="guitar">
-        <img src="assets/hank.svg" alt="" class="signature">
-        <canvas class="model" aria-hidden="true"></canvas>
-        <span class="blurb" id="hank-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Hank</strong>Build a setlist, isolate the guitar part and loop tricky bars while following the tab.</span>
-      </button>
-      <div class="caption"><h3>Hank</h3><a href="https://cruisnn.github.io/Hank/" target="_blank" rel="noopener noreferrer" aria-label="View now — Hank">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <p>Guitar practice</p></div>
-    </article>
-    <article data-project="Snags">
-      <button class="demo snags" aria-label="Snags details" aria-expanded="false" aria-controls="snags-info">
-        <span class="set">
-          <span class="aerial"></span>
-          <span class="cabinet"></span>
-          <span class="face">
-            <span class="glass"><img alt="" src="assets/snags.svg"></span>
-            <span class="tuning"><i></i><i></i><b></b><em></em></span>
-          </span>
-          <span class="feet"></span>
-        </span>
-        <span class="blurb" id="snags-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Snags</strong>Six-channel interactive retro TV homepage for Snags.</span>
-      </button>
-      <div class="caption"><h3>Snags</h3><a href="https://cruisnn.github.io/snags/" target="_blank" rel="noopener noreferrer" aria-label="View now — Snags">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Interactive TV</p></div>
-    </article>
-    <article data-project="Slop Store">
-      <button class="demo slop" aria-label="Slop Store details" aria-expanded="false" aria-controls="slop-info">
-        <img src="assets/slop.svg" class="store-logo" alt="">
-        <span class="deck">
-          <span data-app="Hydra" data-pos="0"><img src="assets/hydra-vj.svg" alt=""><b>Hydra</b></span>
-          <span data-app="Photopea" data-pos="1"><img src="assets/photopea.svg" alt=""><b>Photopea</b></span>
-          <span data-app="Strudel" data-pos="2"><img src="assets/strudel-repl.svg" alt=""><b>Strudel</b></span>
-        </span>
-        <span class="pager"><svg aria-hidden="true"><use href="#next"/></svg><span>01 / 03</span><svg aria-hidden="true"><use href="#next"/></svg></span>
-        <span class="blurb" id="slop-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Slop Store</strong>Browse nine creative apps. Edit a beat or build a flowchart on the cover, then open the app.</span>
-      </button>
-      <div class="caption"><h3>Slop Store</h3><a href="https://cruisnn.github.io/slop-store/" target="_blank" rel="noopener noreferrer" aria-label="View now — Slop Store">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Interactive app catalogue</p></div>
-    </article>
-    <article data-project="DESK R11">
-      <button class="demo desk" data-step="0" aria-label="DESK R11 details" aria-expanded="false" aria-controls="desk-info">
-        <span class="desk-name"><img alt="" src="assets/desk.svg">DESK R11</span>
-        <span class="stations"><img alt="" src="assets/review.webp"><img alt="" src="assets/fix.webp"><img alt="" src="assets/verify.webp"></span>
-        <span class="check"><b>Mismatch</b><span>12 × $49 ≠ $540</span></span>
-        <span class="blurb" id="desk-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>DESK R11</strong>Trace each finding to the original passage, check the evidence and verify your correction.</span>
-      </button>
-      <div class="caption"><h3>DESK R11</h3><a href="https://cruisnn.github.io/desk-r11/" target="_blank" rel="noopener noreferrer" aria-label="View now — DESK R11">View now<svg aria-hidden="true"><use href="#arrow"/></svg></a><p>Document review</p></div>
-    </article>
-    <article data-project="Love of Powder">
-      <button class="demo powder" aria-label="Love of Powder details" aria-expanded="false" aria-controls="powder-info">
-        <img class="piste" src="assets/downhill.jpg" alt="">
-        <span class="cable"></span>
-        <img class="chair" src="assets/lift.svg" alt="">
-        <img class="snow-mark" src="assets/powder-wordmark.png" alt="">
-        <span class="blurb" id="powder-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>Love of Powder</strong>Scan your lift pass, pick a trail and ski down to the lodge to collect a resort glass.</span>
-      </button>
-      <div class="caption"><h3>Love of Powder</h3><button id="ride" aria-label="Ride the Love of Powder chairlift">Ride<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5 13 8l-9 5.5Z" fill="currentColor" stroke="none"/></svg></button><p>Alpine skiing game</p></div>
-    </article>
-    <article data-project="PCSK/Jarvis">
-      <div class="desktop-preview">
-        <button class="demo jarvis" aria-label="PCSK/Jarvis details" aria-expanded="false" aria-controls="jarvis-info">
-          <span class="jarvis-name">PCSK/Jarvis</span><span class="jarvis-state" aria-hidden="true">Preview</span>
-          <span class="monitor" aria-hidden="true">
-            <svg class="network" viewBox="0 0 320 120">
-              <g stroke-width="2"><path stroke="#5eead4" d="M70 49H120Q135 49 135 30V24H216"/><path stroke="#9db7ff" d="M70 49H216"/><path stroke="#d0a2ff" d="M70 49H120Q135 49 135 69V90H216"/></g>
-              <g fill="#10192e"><rect x="22" y="26" width="64" height="46" rx="10" stroke="#85baff"/><rect x="202" y="10" width="94" height="27" rx="8" stroke="#5eead4"/><rect x="202" y="43" width="94" height="27" rx="8" stroke="#9db7ff"/><rect x="202" y="76" width="94" height="27" rx="8" stroke="#d0a2ff"/></g>
-              <g fill="#f4f7ff" stroke="none" text-anchor="middle"><text x="54" y="56">PC</text><text x="249" y="30">Cloud</text><text x="249" y="63">Tablet</text><text x="249" y="96">GPU</text></g>
-              <circle class="signal" cx="121" cy="49" r="4" fill="#cffaff" stroke="none"/>
-            </svg>
-            <span class="screen-lock"><svg><use href="#lock"/></svg>Locked</span>
-          </span>
-          <span class="keybed" aria-hidden="true"></span>
-          <span class="blurb" id="jarvis-info"><svg aria-hidden="true"><use href="#dismiss"/></svg><strong>PCSK/Jarvis</strong>Switch to a warmer, larger display from the couch, cut the keyboard lights or lock the PC.</span>
-        </button>
-        <div class="dock" role="group" aria-label="Simulated desktop shortcuts">
-          <button data-toggle="bed" aria-pressed="false" aria-label="Bed Mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Bed Mode</button>
-          <button data-toggle="keys" aria-pressed="false" aria-label="Key Lights Off"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></svg>Key Lights Off</button>
-          <button data-toggle="off" aria-pressed="false" aria-label="Screen Off"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4M4 2l16 19"/></svg>Screen Off</button>
-          <button data-toggle="lock" aria-pressed="false" aria-label="Lock PC"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lock"/></svg>Lock PC</button>
-        </div>
+    <article data-project="hank">
+      <div class="frame" data-id="hank" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Hank</h3>
+        <a class="live" href="https://cruisnn.github.io/Hank/" target="_blank" rel="noopener noreferrer" aria-label="View now — Hank"><span>View now</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="kind">Guitar practice</p>
       </div>
-      <div class="caption"><h3>PCSK/Jarvis</h3><button id="reset-desktop" aria-label="Reset PCSK/Jarvis preview">Reset</button><p>Desktop shortcuts</p></div>
-      <span class="sr" role="status" id="desktop-status"></span>
+      <template class="about">
+        <p>Hank is a guitar practice app that runs in the browser and is built around your own songs. Build a setlist, isolate the guitar part and loop the tricky bars while the tab follows the video at half, three-quarter or full speed.</p>
+        <p>It names the chords as they go by, lets you edit the tab and can give feedback through your microphone if you want it. There is also a fret map, ear training, a rhythm tapper, a drill for the change between two bars, a practice log and a rig with adjustable pedals, amp and cabinet.</p>
+        <h3>The goal</h3>
+        <p>A lean practice tool built around your songs, your setlists and your gear. The aim is to get whole sets ready to play back to back, on a stage or at home.</p>
+        <h3>How it’s built</h3>
+        <p>Everything runs in the browser. Your files are analysed on your own device, the saved examples work without a server, and there is no account or API key to set up.</p>
+      </template>
+    </article>
+    <article data-project="snags">
+      <div class="frame" data-id="snags" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Snags</h3>
+        <a class="live" href="https://cruisnn.github.io/snags/" target="_blank" rel="noopener noreferrer" aria-label="View now — Snags"><span>View now</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="kind">Interactive TV</p>
+      </div>
+      <template class="about">
+        <p>Snags builds AI tools, business systems and voice agents for South East Queensland businesses, and teaches teams to use them.</p>
+        <p>The little orange TV is the homepage: a retro set with six channels. Here the channels step through the Snags logo film: the wordmark, the S, three snags, the snags sorted, the barbecue and the hood coming down.</p>
+        <h3>The goal</h3>
+        <p>Business AI, without the snags. Practical AI for Australian business, from a warm, local brand.</p>
+        <h3>Connected to</h3>
+        <p>Snags is one of the projects supported by CStacK, the operating system also on this page.</p>
+      </template>
+    </article>
+    <article data-project="slop">
+      <div class="frame" data-id="slop" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Slop Store</h3>
+        <a class="live" href="https://cruisnn.github.io/slop-store/" target="_blank" rel="noopener noreferrer" aria-label="View now — Slop Store"><span>View now</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="kind">Interactive app catalogue</p>
+      </div>
+      <template class="about">
+        <p>The Slop Store is a storefront for nine creative web apps. Flick through them as a draggable deck or search the index. The front cover is a small working sketch of the app, so you can edit a beat or build a flowchart before Try Live opens the real thing.</p>
+        <p>On the shelf: WebGL Fluid Sim, Strudel, Excalidraw, Sandspiel, HexGL, Photopea, Hydra, the Three.js editor and Synth Drift.</p>
+        <h3>The goal</h3>
+        <p>The line on the door is “Freshly Vibe-Coded. Surprisingly Good.” You get your hands on each tool before you leave for it.</p>
+        <h3>How it’s built</h3>
+        <p>The storefront runs without a build step. The listings are editorial picks and do not imply the creators’ endorsement.</p>
+      </template>
+    </article>
+    <article data-project="desk">
+      <div class="frame" data-id="desk" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>DESK R11</h3>
+        <a class="live" href="https://cruisnn.github.io/desk-r11/" target="_blank" rel="noopener noreferrer" aria-label="View now — DESK R11"><span>View now</span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="kind">Document review</p>
+      </div>
+      <template class="about">
+        <p>DESK R11 is a red-team review desk for documents. Give it a contract, a financial memo, a security policy or your own pasted text and it returns findings. Each finding is tagged Fact, Maths, Logic or Hunch and carries a line number and the original passage as evidence.</p>
+        <p>You can trace a finding to its source, challenge it, correct it and have the correction rechecked. It also flags and isolates text planted to steer a reviewer, such as white-on-white wording, an instruction hidden in a comment or a forged system message.</p>
+        <h3>Where it comes from</h3>
+        <p>DESK R11 comes out of Rule 11, the blind-review rule of Spooly, the quant trading system also on this page. Under that rule no change goes live until a fresh reviewer, with no hand in writing it, has checked it blind. DESK R11 offers the same discipline for your own documents. It is a standalone product, separate from the trading system and with no access to it.</p>
+        <h3>The goal</h3>
+        <p>Review you can check for yourself. Every finding says what kind of claim it is and shows where its evidence sits. It does not replace legal or financial advice, and a clean result is never a guarantee.</p>
+        <h3>How it’s built</h3>
+        <p>The public demo runs in your browser with no account, server or API key, and includes five worked reviews.</p>
+      </template>
+    </article>
+    <article data-project="powder">
+      <div class="frame" data-id="powder" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Love of Powder</h3>
+        <p class="kind">Alpine skiing game</p>
+      </div>
+      <template class="about">
+        <p>Love of Powder is a small alpine skiing game. Scan your lift pass, pick a trail and ski down to the lodge to collect a resort glass. The preview here is the chairlift, from the base to the summit.</p>
+        <h3>The goal</h3>
+        <p>A whole day on the mountain in a few minutes: the pass, the lift, the run and a glass at the lodge to show for it.</p>
+        <h3>How it’s built</h3>
+        <p>It uses the original Love of Powder mark, black peaks with twin ski tracks, and the original lettering, both unchanged. The alpine scene and the chair come from the first version of the game.</p>
+      </template>
+    </article>
+    <article data-project="jarvis">
+      <div class="frame" data-id="jarvis" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>PCSK/Jarvis</h3>
+        <p class="kind">Desktop shortcuts</p>
+      </div>
+      <template class="about">
+        <p>Jarvis is the desktop cockpit of CStacK, a personal operating system for one PC and the devices around it. A dock of buttons is ready from sign-in. Bed Mode switches to a warmer, larger display you can read from the couch. Others cut the keyboard lights, turn the screen off or lock the PC.</p>
+        <p>Behind the dock are a mission-control dashboard, a quick switcher, voice commands and a map of the PC, its worker devices and the jobs they are running.</p>
+        <h3>The goal</h3>
+        <p>One PC you can run from the desk, from the couch, or hands-free by voice from a phone.</p>
+        <h3>Connected to</h3>
+        <p>Jarvis is the cockpit of CStacK, which supports Spooly, Snags and other projects. The preview here is a simulation: four shortcuts and a device map, with no link to a real machine.</p>
+      </template>
+    </article>
+    <article data-project="cstack" data-locked>
+      <div class="frame" data-id="cstack" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>CStacK</h3>
+        <span class="badge-locked"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Locked</span></span>
+        <p class="kind">Project operations</p>
+      </div>
+      <template class="about">
+        <p>CStacK is a personal operating system: the shared tools, backend services and hardware underneath the other projects on this page. It coordinates the projects, lines up their tasks and hands each one to whichever device is free, across the PC, the phone and the worker devices.</p>
+        <h3>What you’re looking at</h3>
+        <p>The preview shows the stack in four layers. Projects sit at the top. Below them are the queues that hold their work, the tools every project shares and the devices that run it. Turn the stack, fan it out and lift a layer to see it on its own.</p>
+        <h3>The four parts</h3>
+        <p><strong>The Machine</strong> keeps the PC and the phone lean: uncluttered drives, a short start-up list, few notifications, and backups and security that have been verified.</p>
+        <p><strong>The AI Crew</strong> routes work across several AI services, watches their usage limits and keeps one set of rules across every project.</p>
+        <p><strong>The Cockpit</strong> is one PC engine with two ways in: full controls at the desk and a hands-free voice remote on the phone. You speak an idea, a command or an approval. The PC and the AI crew do the heavy lifting, and a short spoken brief or a one-tap decision card comes back.</p>
+        <p><strong>The Pilot</strong> is the learning side. The owner learns AI and software building in plain English on real projects, with shared notes and a decision log so that no new session starts from scratch.</p>
+        <h3>How it’s run</h3>
+        <p>Four guardrails apply to everything. New tools start read-only or as a dry run, nothing is deleted automatically, and a voice command that could destroy something or touch real money needs a two-step confirmation. Results are measured before and after a change. Each project keeps its own code. A tool is built only when it removes a recurring annoyance, lowers a real risk or teaches a reusable skill.</p>
+        <h3>The goal</h3>
+        <p>One system that lets one person run several serious projects at once. Spare capacity goes first to whatever another project needs to finish.</p>
+        <h3>Connected to</h3>
+        <p>CStacK supports Spooly, a quant trading system, as its priority, along with Snags and other projects. The trading and bot code stays inside Spooly, and the Snags product code stays inside Snags. Jarvis is its cockpit on the desktop.</p>
+        <h3>Why it’s locked</h3>
+        <p>The hub is private and only its skills collection is open source. What you see here is a simulation, with no link to a real machine.</p>
+      </template>
+    </article>
+    <article data-project="spooly" data-locked>
+      <div class="frame" data-id="spooly" data-wait></div>
+      <div class="cap">
+        <span class="n" aria-hidden="true"></span>
+        <h3>Spooly</h3>
+        <span class="badge-locked"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span>Locked</span></span>
+        <p class="kind">Chart dashboard</p>
+      </div>
+      <template class="about">
+        <p>Spooly is a privately owned, self-funded quant trading system. This dashboard is the part you can see: a market chart with price and volume in sync, read one candle at a time.</p>
+        <h3>How it trades</h3>
+        <p>Execution follows fixed rules only. AI models never place an order or act as the trading brain. Every live entry carries a protective stop resting at the exchange, and nothing touches real money without the owner’s explicit go.</p>
+        <h3>How it’s tested</h3>
+        <p>Research runs on earlier market history. The most recent window stays sealed as the only exam. Every experiment is counted in one ledger, and the paper-trading record is never used for tuning.</p>
+        <h3>How it changes</h3>
+        <p>Changes are staged, never edited live. Each one needs a blind review by a fresh reviewer with no hand in writing it. That is Rule 11, the rule DESK R11 comes from.</p>
+        <h3>The goal</h3>
+        <p>A trading system whose results can be checked. Each rule above exists so that a result means what it says.</p>
+        <h3>Connected to</h3>
+        <p>Spooly is the priority project of CStacK, which supplies its shared tools, backend services and hardware. Its review rule became DESK R11.</p>
+        <h3>Why it’s locked</h3>
+        <p>The system is private. The candles in this preview are simulated.</p>
+      </template>
     </article>
   </div>
-  <span id="previewStatus" class="sr" role="status"></span>
 </section>
-
 </main>
+
+<footer>
+  <p><kbd>←</kbd><kbd>→</kbd> Play</p>
+  <p><kbd>Enter</kbd> Open</p>
+  <p><kbd>Esc</kbd> Close</p>
+  <p><kbd data-mod>Ctrl</kbd><kbd>K</kbd> or <kbd>/</kbd> Commands</p>
+</footer>
 </div>
+
+<dialog id="stage" aria-labelledby="stage-title">
+<div class="stage-in">
+  <div class="stage-bar">
+    <span class="stage-count" aria-hidden="true"></span>
+    <button class="close" type="button" aria-label="Close preview, Esc"><kbd aria-hidden="true">Esc</kbd><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="stage-slot"></div>
+  <div class="stage-info">
+    <div class="stage-words">
+      <h2 id="stage-title"></h2>
+      <p class="stage-kind"></p>
+    </div>
+    <div class="stage-about" id="stage-about"></div>
+    <div class="console">
+      <p class="stage-status"></p>
+      <div class="stage-actions" role="group" aria-label="Preview controls"></div>
+      <p class="stage-hint" id="stage-hint"></p>
+    </div>
+    <div class="stage-links"></div>
+  </div>
+  <nav class="stage-nav" aria-label="Projects">
+    <button class="prev" type="button" aria-keyshortcuts="PageUp" title="Page Up"><svg class="i" aria-hidden="true"><use href="#i-prev"/></svg><span></span></button>
+    <button class="next" type="button" aria-keyshortcuts="PageDown" title="Page Down"><span></span><svg class="i" aria-hidden="true"><use href="#i-next"/></svg></button>
+  </nav>
+  <span class="sr" role="status" id="stage-live"></span>
+</div>
+</dialog>
+
 <dialog id="brief" aria-labelledby="brief-title">
-<button class="close" aria-label="Close brief"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
-<div class="brief-body">
-  <div>
+<div class="brief-in">
+  <button class="close" type="button" aria-label="Close brief, Esc"><kbd aria-hidden="true">Esc</kbd><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <div class="brief-form">
     <h2 id="brief-title">Project brief</h2>
-    <p>Pick a starting point and tell us what success looks like. Copy the brief or share it with your team.</p>
-    <form class="fields" id="fields">
+    <p class="lead">Pick a starting point and tell us what success looks like. Copy the brief or share it with your team.</p>
+    <form id="fields">
       <label>Project type<select name="service"><option>Website</option><option>Brand identity</option><option>Interactive experience</option><option>App design</option><option>Motion design</option></select></label>
       <label>Reference<select name="reference"><option>No preference</option></select></label>
-      <label class="wide">What should it do?<textarea name="goal" rows="2" maxlength="420" placeholder="Help visitors book their first guitar lesson."></textarea></label>
+      <div class="wide">
+        <label>What should it do?<textarea name="goal" rows="3" maxlength="420" placeholder="Help visitors book their first guitar lesson." aria-describedby="goal-count"></textarea></label>
+        <span class="count" id="goal-count">0 / 420</span>
+      </div>
       <label>Budget (AUD)<select name="budget"><option>Open to advice</option><option>Under $2,000</option><option>$2,000 to $5,000</option><option>$5,000 to $10,000</option><option>Over $10,000</option></select></label>
       <label>Timing<select name="timing"><option>Flexible</option><option>Within a month</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option></select></label>
+      <p class="wide draft"><span>Your draft stays on this device.</span><button id="clear" type="button" disabled>Clear</button></p>
     </form>
   </div>
   <div class="card">
-    <h3 class="card-top" style="margin:0">Your brief</h3>
-    <div id="output" tabindex="0"></div>
-    <div class="actions">
-      <button class="primary" id="copy" type="button">Copy brief <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="7" width="10" height="11" rx="1"/><path d="M13 5V2H3v11h2"/></g></svg></button>
-      <button class="outline" id="share" type="button">Share</button>
+    <h3 id="output-title">Your brief</h3>
+    <div id="output" tabindex="0" role="region" aria-labelledby="output-title"></div>
+    <div class="card-actions">
+      <button id="copy" class="solid" type="button">Copy brief<svg class="i" aria-hidden="true"><use href="#i-copy"/></svg></button>
+      <button id="share" class="outline" type="button">Share</button>
     </div>
     <p id="status" role="status"></p>
   </div>
-
 </div>
 </dialog>
-<script src="assets/instrument.js"></script>
-<script src="guitar.js"></script>
-<script src="studio.js?v=3"></script>
-<script src="locked.js?v=3"></script>
-<script src="moments.js?v=4"></script>
+
+<dialog id="palette" aria-label="Commands">
+  <div class="palette-top">
+    <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+    <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Find a project or command" placeholder="Find a project or command" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+    <button class="close" type="button" aria-label="Close commands, Esc"><kbd aria-hidden="true">Esc</kbd><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="palette-list" role="listbox" aria-label="Projects and commands"></div>
+  <p id="palette-none" role="status"></p>
+</dialog>
+
+<script src="js/core.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/previews/hank.js"></script>
+<script src="js/previews/snags.js"></script>
+<script src="js/previews/slop.js"></script>
+<script src="js/previews/desk.js"></script>
+<script src="js/previews/powder.js"></script>
+<script src="js/previews/jarvis.js"></script>
+<script src="js/previews/locked.js"></script>
+<script src="js/painter.js"></script>
+<script src="js/shell.js"></script>
 </body>
 </html>

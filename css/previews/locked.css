@@ -1,0 +1,4 @@
+/* The two locked tiles. Both pictures are one canvas that fills the frame. */
+.art-cstack{background:#0a2b2b}
+.art-spooly{background:#0b1020}
+.art-cstack canvas,.art-spooly canvas{position:absolute;inset:0;width:100%;height:100%}

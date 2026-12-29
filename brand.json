@@ -10,6 +10,14 @@
     "line": "#d3d4cf",
     "surface": "#ffffff"
   },
+  "paletteDark": {
+    "paper": "#121315",
+    "ink": "#f1f0eb",
+    "accent": "#f4494f",
+    "muted": "#a5a8ad",
+    "line": "#2f3135",
+    "surface": "#1b1d20"
+  },
   "typography": {
     "sans": "Inter, Arial, sans-serif",
     "mono": "Consolas, 'Courier New', monospace"

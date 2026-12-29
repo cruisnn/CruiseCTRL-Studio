@@ -1,0 +1,27 @@
+/* Love of Powder: the photograph, the air in front of it and a snowbank for the wordmark. Sized in cqw.
+   powder.js draws the lift on .line and the snow on .snow. The horizon sits 12.5cqw down. */
+.art-powder{background:#dfe9f6;opacity:0;transition:opacity .25s ease-out}
+.art-powder.ready{opacity:1}
+.art-powder .far,.art-powder .near{position:absolute;left:-25cqw;top:0;width:150cqw;height:78.75cqw;max-width:none}
+.art-powder .near{clip-path:inset(12.5cqw 0 0);transform-origin:50% 12.5cqw}
+.art-powder .air,.art-powder .glow{position:absolute;display:block;inset:0}
+.art-powder .air{background:
+  radial-gradient(46cqw 26cqw at 0 20cqw,#dbe7f78c,transparent 76%),
+  linear-gradient(transparent 8cqw,#e6effb6e 17cqw,#e6effb2e 30cqw,transparent 42cqw),
+  radial-gradient(60cqw 40cqw at 0 0,#fff6e25c,transparent 72%)}
+/* the light warms as the chair climbs */
+.art-powder .glow{opacity:0;mix-blend-mode:soft-light;
+  background:radial-gradient(54cqw 19cqw at 58cqw 12cqw,#ff7a4a,#ff9a6ab0 50%,transparent),radial-gradient(74cqw 44cqw at 100cqw 26cqw,#ffa35c,transparent),linear-gradient(transparent 8cqw,#ffab7d80 24cqw,transparent 62cqw)}
+.art-powder canvas{position:absolute;inset:0;width:100%;height:100%}
+/* the bank in the foreground is out of focus, like anything this close to the lens */
+.art-powder .drift{position:absolute;left:-5cqw;bottom:-4cqw;width:110cqw;height:25cqw;overflow:visible;filter:blur(.45cqw)}
+.art-powder .drift .back{fill:#c9d7ecb3}
+.art-powder .drift .front{fill:#f9fbff}
+.art-powder .word{position:absolute;left:50%;bottom:3.6cqw;width:58cqw;height:auto;transform:translateX(-50%)}
+.art-powder::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 max(1px,.12cqw) #35507a2e;
+  background:radial-gradient(120% 100% at 50% 62%,transparent 62%,#1b345c42)}
+
+@container (max-width:200px){
+  .art-powder .word{width:78cqw;bottom:4cqw}
+  .art-powder .drift{height:28cqw}
+}

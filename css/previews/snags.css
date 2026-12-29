@@ -1,0 +1,120 @@
+/* Snags: a retro television in a warm studio. Everything is sized in cqw.
+   --px/--py pointer (-1..1), --glow screen light, --night how far the room lights go down, --turn channel knob. */
+.art-snags{--px:0;--py:0;--glow:255 244 222;--night:0;--spill:.2;--turn:0deg;--yaw:-17deg;--tip:-8deg;
+  --move:.42s cubic-bezier(.2,.75,.25,1);
+  background:#f3a93a;perspective:150cqw;perspective-origin:50% 40%}
+.art-snags.is-live{--yaw:calc(var(--px)*27deg);--tip:calc(-8.5deg - var(--py)*6.5deg);--move:.2s ease-out}
+.art-snags :is(span,i,b,canvas,img){position:absolute;display:block}
+
+/* Room */
+.art-snags .wall{inset:0;background:
+  linear-gradient(#0000 57cqw,#8a3d0a3d 61.5cqw,#b45c1026 64cqw,#ffd99a26 72cqw,#ffe2ac40),
+  radial-gradient(86cqw 62cqw at 36cqw 22cqw,#ffe9b8,#ffce74 44%,#f9b24a 74%,#ec9a30)}
+.art-snags .room{inset:0;mix-blend-mode:multiply;background:radial-gradient(80cqw 64cqw at 48cqw 40cqw,#6b4c8f,#2f1c5a 85%);opacity:var(--night);transition:opacity .5s}
+.art-snags .halo{inset:0;background:radial-gradient(62cqw 46cqw at 48cqw 42cqw,rgb(var(--glow)/.75),rgb(var(--glow)/.22) 55%,#0000);mix-blend-mode:screen;opacity:calc(var(--night)*.5);transition:opacity .5s}
+
+/* The set: everything hangs off its centre point */
+.art-snags .set{left:50%;top:41.6cqw;width:0;height:0;transform-style:preserve-3d;
+  transform:rotateX(var(--tip)) rotateY(var(--yaw));transition:transform var(--move)}
+.art-snags .shade{left:-42cqw;top:-23cqw;width:84cqw;height:46cqw;transform:translateY(29.3cqw) rotateX(90deg);
+  background:radial-gradient(closest-side,#3a1400d9,#4a1c00a8 42%,#5a250052 68%,#5a250000)}
+.art-snags .pool{left:-30cqw;top:0;width:60cqw;height:30cqw;transform:translateY(29.2cqw) translateZ(24cqw) rotateX(90deg);
+  background:radial-gradient(closest-side,rgb(var(--glow)/.5),rgb(var(--glow)/0));opacity:calc(.35 + var(--night)*.65)}
+
+/* Cabinet skin: one veneer wrapped round the box, lit from the upper left */
+.art-snags .skin{left:0;top:-12.5cqw;height:25cqw;backface-visibility:hidden;background:
+  linear-gradient(rgb(14 8 26/calc(var(--night)*.62)) 0 0),
+  linear-gradient(#1a0a04b8,#1a0a0400 46%,#ffd9a01f 92%,#ffe6b866),
+  linear-gradient(rgb(26 10 4/var(--dark)) 0 0),
+  linear-gradient(rgb(255 226 178/var(--gleam)) 0 0),
+  var(--wood) var(--along) 0/46cqw 25cqw}
+.art-snags .lip,.art-snags .face{border-radius:5cqw;background:
+  linear-gradient(rgb(14 8 26/calc(var(--night)*.5)) 0 0),
+  linear-gradient(140deg,#ffe2b04d,#ffe2b000 32%,#1a0a0400 60%,#1a0a0473),
+  var(--wood) 0 0/52cqw 27cqw}
+.art-snags .lip{left:-30cqw;top:-20.5cqw;width:60cqw;height:41cqw;transform:translateZ(12.5cqw)}
+.art-snags .lip.b{transform:translateZ(12.85cqw) scale(.996);box-shadow:inset 0 0 .5cqw #1a0a0480}
+.art-snags .face{left:-29.6cqw;top:-20.1cqw;width:59.2cqw;height:40.2cqw;transform:translateZ(13.1cqw);transform-style:preserve-3d;border-radius:4.7cqw;
+  box-shadow:inset 0 .28cqw .3cqw #ffe9c499,inset .22cqw 0 .3cqw #ffe0ad4d,inset 0 -.4cqw .6cqw #1a0a0499}
+/* recessed fascia with a brass bead */
+.art-snags .face::before{content:"";position:absolute;inset:1.75cqw;border-radius:3.1cqw;
+  background:linear-gradient(165deg,#1b1311,#34241d 55%,#21160f);
+  box-shadow:0 0 0 .2cqw #2a1409,0 0 0 .52cqw #d8a95c,0 0 0 .68cqw #6b4115,0 .3cqw .5cqw .68cqw #0006,inset 0 .9cqw 1.2cqw #000c,inset 0 0 .8cqw #000a}
+
+/* Picture tube */
+.art-snags .mask{left:2.7cqw;top:2.7cqw;width:41.6cqw;height:34.8cqw;transform:translateZ(.5cqw);border-radius:16%/19%;
+  background:linear-gradient(150deg,#efe6d2,#b9ab90 34%,#8d7f68 66%,#cfc3a9);
+  box-shadow:0 .5cqw 1cqw #000b,inset 0 .2cqw .2cqw #fffbe9cc,inset 0 -.2cqw .3cqw #3a2c1c99}
+.art-snags .mask::before{content:"";position:absolute;inset:.85cqw;border-radius:15.4%/18.4%;
+  background:linear-gradient(rgb(var(--glow)/var(--spill)) 0 0),linear-gradient(160deg,#0a0b0c,#25282a 60%,#3a3e40);box-shadow:inset 0 .5cqw 1cqw #000,inset 0 0 .7cqw #000c}
+.art-snags .tube{inset:2.1cqw;overflow:hidden;background:#1e2523}
+.art-snags canvas{inset:0;width:100%;height:100%}
+.art-snags .shine{inset:-6%;transform:translate(calc(var(--px)*5cqw),calc(var(--py)*2cqw));transition:transform var(--move);background:
+  radial-gradient(26cqw 9cqw at 38% 7%,#ffffff70,#fff0),
+  linear-gradient(112deg,#fff0 14%,#ffffff3b 15.5%,#ffffff14 33%,#fff0 34.5%,#fff0 39%,#ffffff1f 40%,#ffffff0a 45%,#fff0 46%),
+  radial-gradient(30cqw 10cqw at 66% 101%,#ffffff24,#fff0)}
+.art-snags .osd{right:3.4cqw;top:2.7cqw;font:700 3.1cqw/1 var(--mono,Consolas,monospace);letter-spacing:.02em;color:#6dff8f;white-space:nowrap;
+  padding:.5cqw .8cqw;background:#04120ab8;border-radius:.4cqw;text-shadow:0 0 1cqw #38ff6ecc;opacity:0;transition:opacity .35s 1.5s}
+.art-snags .osd.now{opacity:1;transition:none}
+.art-snags.is-off{--spill:0}
+.art-snags.is-off .osd{visibility:hidden}
+
+/* Control deck: brushed champagne metal */
+.art-snags .deck{left:45.7cqw;top:2.7cqw;width:10.8cqw;height:34.8cqw;transform-style:preserve-3d;border-radius:1.7cqw;transform:translateZ(.3cqw);
+  background:linear-gradient(rgb(20 8 34/calc(var(--night)*.42)) 0 0),repeating-linear-gradient(90deg,#fff2 0 .08cqw,#0000 .1cqw .21cqw,#0001 .23cqw .3cqw),linear-gradient(168deg,#f1dfba,#c9ad7c 42%,#9b7d50 78%,#c0a06c);
+  box-shadow:0 .4cqw .8cqw #000a,inset 0 .16cqw .16cqw #fffbe6,inset 0 -.2cqw .3cqw #4a320f99}
+.art-snags .dial{transform-style:preserve-3d;border-radius:50%}
+.art-snags .dial.big{left:2.15cqw;top:2.35cqw;width:6.5cqw;height:6.5cqw}
+.art-snags .dial.small{left:3.15cqw;top:12cqw;width:4.5cqw;height:4.5cqw}
+.art-snags .dial::before{content:"";position:absolute;inset:-.45cqw;border-radius:50%;background:#3a281366;box-shadow:.5cqw .9cqw 1cqw #2b1702b3}
+.art-snags .dial :is(.side,.cap,.mark){inset:0;border-radius:50%}
+.art-snags .side{background:repeating-conic-gradient(#0d0d0d 0 5deg,#3a3835 5deg 10deg)}
+.art-snags .side:nth-last-of-type(5),.art-snags .small .side:first-child{transform:translateZ(.4cqw)}
+.art-snags .side:nth-last-of-type(4){transform:translateZ(.8cqw)}
+.art-snags .side:nth-last-of-type(3){transform:translateZ(1.2cqw)}
+.art-snags .cap{transform:translateZ(1.6cqw);background:
+  radial-gradient(circle at 36% 28%,#fff9,#fff0 46%),
+  conic-gradient(from 20deg,#8f8b84,#f8f4ea 9%,#8d8981 21%,#55524d 34%,#cfcac0 47%,#6b6862 60%,#efeadf 72%,#7d7972 86%,#8f8b84);
+  box-shadow:inset 0 0 0 .55cqw #191817,inset 0 0 0 .7cqw #d9d3c5}
+.art-snags .mark{transform:translateZ(1.7cqw) rotate(var(--turn));transition:transform .34s cubic-bezier(.3,1.5,.5,1)}
+.art-snags .small .mark{transform:translateZ(1.7cqw) rotate(calc(38deg + var(--px)*70deg));transition:transform var(--move)}
+.art-snags .mark::before{content:"";position:absolute;left:50%;top:6%;width:.72cqw;height:42%;margin-left:-.36cqw;border-radius:.4cqw;background:#e2342b;box-shadow:0 0 .2cqw #0009}
+.art-snags .small .mark::before{background:#191817;width:.55cqw;margin-left:-.275cqw}
+.art-snags .num{left:50%;top:50%;width:2cqw;margin:-.65cqw -1cqw;text-align:center;font:700 1.18cqw/1.1 var(--sans,Inter,Arial,sans-serif);letter-spacing:0;color:#3b2810;
+  transform:rotate(var(--at)) translateY(-4.75cqw) rotate(calc(var(--at)*-1))}
+.art-snags .grille{left:1.5cqw;right:1.5cqw;top:18.6cqw;height:9.6cqw;border-radius:.8cqw;
+  background:repeating-linear-gradient(#120c07 0 .62cqw,#2c1d0f .62cqw .74cqw,#e9d4a6 .74cqw .9cqw,#a98a58 .9cqw 1.2cqw);box-shadow:inset 0 0 0 .14cqw #6d5128,inset 0 .3cqw .6cqw #000a}
+.art-snags .badge{left:1.2cqw;top:29.5cqw;width:8.4cqw;height:3cqw;border-radius:.5cqw;background:linear-gradient(#fffdf4,#eadfc6);box-shadow:0 .16cqw .3cqw #3b2204b3,inset 0 0 0 .1cqw #b5945a}
+.art-snags .badge img{left:.85cqw;top:.62cqw;width:6.7cqw;height:1.77cqw}
+.art-snags .lamp{left:4.75cqw;top:33.1cqw;width:1.3cqw;height:1.05cqw;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe3b0,#ff5a1c 55%,#b32a06);box-shadow:0 0 .9cqw #ff7a2e,0 0 0 .14cqw #5b3a12}
+.art-snags.is-off .lamp{background:#4d2013;box-shadow:0 0 0 .14cqw #5b3a12}
+
+/* Rabbit ears */
+.art-snags .dome{left:-5.4cqw;top:-24.1cqw;width:10.8cqw;height:4.2cqw;transform:translateZ(-1cqw);border-radius:50% 50% 12%/88% 88% 12%;
+  background:radial-gradient(60% 70% at 34% 24%,#a78468,#4a2c1c 48%,#1e100a);box-shadow:0 .4cqw .5cqw #0006}
+.art-snags .rod{left:-.3cqw;bottom:22.6cqw;width:.62cqw;height:17.5cqw;transform-origin:50% 100%;border-radius:.4cqw;transition:transform var(--move);
+  background:linear-gradient(90deg,#4f4a44,#fffaf0 38%,#9d958a 62%,#3b3733)}
+.art-snags .rod::before{content:"";position:absolute;left:-.16cqw;right:-.16cqw;bottom:0;height:46%;border-radius:.3cqw;background:linear-gradient(90deg,#433e39,#f4ede0 36%,#8d857a 62%,#2f2b28)}
+.art-snags .rod b{left:-.35cqw;top:-.9cqw;width:1.32cqw;height:1.32cqw;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff,#b9b1a4 45%,#4b463f)}
+.art-snags .rod.left{transform:translateZ(-2cqw) rotateZ(calc(-41deg + var(--px)*7deg)) rotateX(8deg)}
+.art-snags .rod.right{transform:translateZ(0cqw) rotateZ(calc(33deg + var(--px)*7deg)) rotateX(-6deg)}
+
+/* Splayed legs with brass feet, always turned to face you */
+.art-snags .leg{left:-1.35cqw;top:19cqw;width:2.7cqw;height:10.4cqw;transform-origin:50% 0;transition:transform var(--move);
+  clip-path:polygon(0 0,100% 0,78% 100%,22% 100%);
+  background:linear-gradient(#0000 80%,#f1c876 80% 83%,#a8752a 97%),linear-gradient(90deg,#2b130a,#8c5230 34%,#5b2f1a 62%,#1e0d07)}
+.art-snags .leg.fl{transform:translate3d(-23cqw,0,8.5cqw) rotateY(calc(var(--yaw)*-1)) rotateZ(11deg)}
+.art-snags .leg.fr{transform:translate3d(23cqw,0,8.5cqw) rotateY(calc(var(--yaw)*-1)) rotateZ(-11deg)}
+.art-snags .leg.bl{transform:translate3d(-23cqw,0,-8.5cqw) rotateY(calc(var(--yaw)*-1)) rotateZ(9deg)}
+.art-snags .leg.br{transform:translate3d(23cqw,0,-8.5cqw) rotateY(calc(var(--yaw)*-1)) rotateZ(-9deg)}
+.art-snags .leg:is(.bl,.br){background:linear-gradient(#0000 80%,#5f3d14 80%,#4a2c0e),linear-gradient(90deg,#1c0c06,#432312 34%,#2a140a 62%,#140804)}
+
+/* Small frames: bigger read-out, no small print */
+@container (max-width:420px){
+  .art-snags .num{display:none}
+  .art-snags .osd{font-size:4.6cqw}
+}
+@container (max-width:200px){
+  .art-snags .osd{font-size:6.4cqw}
+  .art-snags .shine{opacity:.75}
+}

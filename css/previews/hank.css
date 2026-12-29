@@ -1,0 +1,51 @@
+/* Hank: the guitar, its logo and the chord card. Sized in cqw. */
+.art-hank{background:radial-gradient(ellipse at 47% 45%,#4b3a34,#2a2221 46%,#121112 92%);color:#fff6e5}
+.art-hank .poster,.art-hank .view{position:absolute;left:0;top:0;display:block}
+.art-hank .poster{width:128.6cqw;max-width:none;height:auto;left:-15.5cqw;top:6cqw;
+  /* fades top and bottom, and clears the corner where the chord card sits */
+  mask:radial-gradient(34% 48% at 82% 90%,transparent 62%,#000),radial-gradient(12% 24% at 86% 60%,transparent 60%,#000),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
+.art-hank .view{width:100%;height:100%;opacity:0;transition:opacity .35s ease-out}
+.art-hank.ready .view{opacity:1}
+.art-hank .logo{position:absolute;left:5.6cqw;top:4.4cqw;width:30cqw;height:auto;opacity:0;transition:opacity .35s ease-out}
+.art-hank.ready .logo{opacity:1}
+.art-hank.is-stage .logo{width:24cqw;left:4.6cqw;top:3.8cqw}
+
+.art-hank .card{position:absolute;right:5cqw;bottom:4.6cqw;display:flex;align-items:flex-end;gap:2.4cqw}
+.art-hank .set{display:block;margin-bottom:.6cqw}
+.art-hank .set b{display:none;font:650 8cqw/1 var(--sans);letter-spacing:-.04em}
+.art-hank .set b.on{display:block}
+.art-hank .box{display:block;width:16cqw;height:auto;overflow:visible}
+.art-hank .tab{display:none;overflow:visible}
+.art-hank svg path{fill:none;stroke:#fff6e5;stroke-width:1.5;stroke-opacity:.42}
+.art-hank .box .str{stroke-opacity:.62;transition:stroke .3s,stroke-opacity .3s}
+.art-hank .box .str.dead{stroke-opacity:.26}
+.art-hank .box .str.on{stroke:#f2b84b;stroke-opacity:1;stroke-width:2.4;transition-duration:.04s}
+.art-hank .box .nut{stroke-width:4;stroke-opacity:.95}
+.art-hank .box .mute{stroke-width:1.9;stroke-opacity:.7}
+.art-hank .box .open{fill:none;stroke:#fff6e5;stroke-width:1.7;stroke-opacity:.8}
+.art-hank .box .off{opacity:0}
+.art-hank .box .tip{transition:transform .2s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.art-hank .box .tip circle{fill:#f2b84b}
+.art-hank .box .tip text{fill:#241a12;font:700 9.6px var(--sans);text-anchor:middle;letter-spacing:0;opacity:0}
+
+.art-hank.is-stage .card{display:grid;grid-template:"set box" auto "tab box" auto / 30cqw 16.5cqw;gap:2.2cqw 3.6cqw;align-items:end}
+.art-hank.is-stage .set{grid-area:set;display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-left:3.4cqw}
+.art-hank.is-stage .set b{display:block;font-size:3.5cqw;font-weight:600;letter-spacing:-.02em;color:#fff6e573;transition:color .2s}
+.art-hank.is-stage .set b.on{color:#fff6e5;box-shadow:0 .55cqw 0 -.05cqw #f2b84b}
+.art-hank.is-stage .box{grid-area:box;width:100%}
+.art-hank.is-stage .box .tip text{opacity:1}
+.art-hank.is-stage .tab{grid-area:tab;display:block;width:100%;height:auto}
+.art-hank .tab .line{stroke-width:.9}
+.art-hank .tab .bar{stroke-width:2.6;stroke-opacity:.7}
+.art-hank .tab .rep{fill:#fff6e5;fill-opacity:.7}
+.art-hank .tab .note{fill:#fff6e5;font:600 12.4px var(--sans);text-anchor:middle;letter-spacing:0;transition:fill .25s}
+.art-hank .tab .note.on{fill:#f2b84b;transition-duration:.03s}
+.art-hank .tab .head{stroke:#ff4a3c;stroke-width:1.8;stroke-opacity:1;opacity:0}
+.art-hank.is-looping .tab .head{opacity:1}
+
+@container (max-width:200px){
+  .art-hank .set b{font-size:11cqw}
+  .art-hank .box{width:19cqw}
+  .art-hank .logo{width:34cqw}
+  .art-hank .box .str,.art-hank .box .fret{stroke-width:2}
+}

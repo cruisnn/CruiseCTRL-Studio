@@ -1,0 +1,80 @@
+/* Slop Store: three covers standing on dark glass. Everything is sized in cqw.
+   Per card, from slop.js: --d signed distance from the front, --dim how far it has gone back, --fade passing behind. */
+.art-slop{--px:0;--py:0;--lime:#b8ff2c;--floor:#07070f;background:linear-gradient(#070914,#100d24 44cqw,var(--floor) 53cqw)}
+.art-slop :is(span,i,b,img){position:absolute;display:block}
+
+/* Light behind the front cover and on the glass in front of it, in the cover's own colour */
+.art-slop .wall{inset:0 0 auto;height:55cqw;opacity:0;-webkit-mask-image:linear-gradient(#000 42cqw,#0000);mask-image:linear-gradient(#000 42cqw,#0000);
+  background:radial-gradient(54cqw 32cqw at 50% 35cqw,rgb(var(--tint)/.85),rgb(var(--tint)/.3) 52%,#0000)}
+.art-slop .pool{left:-60cqw;top:-35cqw;width:120cqw;height:70cqw;transform:translateY(19.35cqw) rotateX(90deg);opacity:0;
+  background:radial-gradient(48cqw 30cqw at 50% 54%,rgb(var(--tint)/.42),rgb(var(--tint)/.14) 50%,#0000)}
+.art-slop .veil{inset:0;background:linear-gradient(90deg,#05060c99,#0000 12% 88%,#05060c99),linear-gradient(#0000 63cqw,#05050be6 75cqw)}
+
+.art-slop .logo{left:27cqw;top:4.6cqw;width:46cqw;height:8.61cqw;mix-blend-mode:lighten}
+
+/* The shelf */
+.art-slop .stage{inset:0;perspective:135cqw;perspective-origin:50% 33cqw}
+.art-slop .flow{left:50%;top:38.4cqw;width:0;height:0;transform-style:preserve-3d;transform:rotateX(calc(var(--py)*-2.5deg));transition:transform .3s ease-out}
+.art-slop .card{left:-22.8cqw;top:-19cqw;width:45.6cqw;height:38cqw;transform-style:preserve-3d}
+.art-slop .turn{inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.art-slop .is-turned .turn{transform:translateZ(5cqw) rotateY(180deg)}
+.art-slop :is(.slab,.front,.back){inset:0;border-radius:2.3cqw;overflow:hidden;opacity:var(--fade)}
+.art-slop .slab{background:linear-gradient(90deg,color-mix(in srgb,var(--edge),#fff 34%),var(--edge) 20% 80%,color-mix(in srgb,var(--edge),#000 30%))}
+.art-slop .slab:nth-child(1){transform:translateZ(-.75cqw)}
+.art-slop .slab:nth-child(2){transform:translateZ(-.35cqw)}
+.art-slop .slab:nth-child(3){transform:translateZ(.05cqw)}
+.art-slop .slab:nth-child(4){transform:translateZ(.45cqw)}
+.art-slop .front{backface-visibility:hidden;transform:translateZ(.8cqw);background:#111420}
+.art-slop .front img{inset:0;width:100%;height:100%;object-fit:cover}
+.art-slop .front::after,.art-slop .back::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .16cqw .1cqw #ffffff80,inset 0 0 0 .13cqw #ffffff38,inset 0 -.5cqw 1cqw #0006}
+.art-slop .gloss{inset:-30% -60%;background:linear-gradient(112deg,#fff0 36%,#ffffff40 43%,#ffffff12 54%,#fff0 55%);transform:translateX(calc(var(--d)*-34% + var(--px)*7%))}
+.art-slop .dim{inset:0;background:#070614;opacity:var(--dim)}
+
+/* The back of a cover: its name, and a row of eight that plays through once */
+.art-slop .back{backface-visibility:hidden;transform:rotateY(180deg) translateZ(1.15cqw);color:#fff;background:
+  radial-gradient(34cqw 26cqw at 22% 0,rgb(var(--tint)/.75),#0000),linear-gradient(150deg,var(--back))}
+.art-slop .count{left:3.6cqw;top:3.4cqw;font:600 2.3cqw/1 var(--mono,Consolas,monospace);letter-spacing:0;color:#ffffffc9}
+.art-slop .name{left:3.4cqw;bottom:14.6cqw;font:750 8.2cqw/1 var(--sans,Inter,Arial,sans-serif);letter-spacing:-.045em}
+.art-slop .row{left:3.6cqw;right:3.6cqw;bottom:3.8cqw;height:5.6cqw;display:flex;align-items:flex-end;justify-content:space-between}
+.art-slop .row i{position:static;width:4.1cqw;height:100%;background:rgb(var(--tint));opacity:.5;transition:opacity .22s,transform .22s;transform-origin:50% 100%}
+.art-slop .row .hit{opacity:1;background:var(--lime);transition:none;transform:scale(1.1)}
+/* Hydra: a wave. Photopea: a swatch strip. Strudel: a bar of eight steps. */
+.art-slop .c0 .row i{border-radius:9cqw;background:#5ff2ff}
+.art-slop .c0 .row i{height:4.1cqw}
+.art-slop .c0 .row i:nth-child(4n+2),.art-slop .c0 .row i:nth-child(4n){height:6.2cqw}
+.art-slop .c0 .row i:nth-child(4n+3){height:8.6cqw}
+.art-slop .c1 .row i{border-radius:.7cqw;opacity:.92}
+.art-slop .c1 .row i:nth-child(1){background:#f8f3d8}.art-slop .c1 .row i:nth-child(2){background:#ffd66b}
+.art-slop .c1 .row i:nth-child(3){background:#ff9d5c}.art-slop .c1 .row i:nth-child(4){background:#ee6a6a}
+.art-slop .c1 .row i:nth-child(5){background:#8d6be0}.art-slop .c1 .row i:nth-child(6){background:#3f8fe0}
+.art-slop .c1 .row i:nth-child(7){background:#2fc4a8}.art-slop .c1 .row i:nth-child(8){background:#0c3a3c}
+.art-slop .c1 .row .hit{opacity:1;transform:translateY(-.9cqw)}
+.art-slop .c2 .row i{border-radius:1cqw;opacity:1}
+.art-slop .c2 .row i:is(:nth-child(2),:nth-child(5),:nth-child(7)){background:#ffffff26}
+.art-slop .c2 .row .hit{background:var(--lime)}
+
+/* Reflection: the same card again, upside down. It is solid, so near reflections hide far ones, and it darkens into the floor. */
+.art-slop .mirror{inset:0;transform-style:preserve-3d;transform:translateY(38.7cqw) scaleY(-1)}
+.art-slop .mirror :is(.front,.back)::after{box-shadow:none;border-radius:0;background:linear-gradient(var(--floor) 50%,#07070f73)}
+
+/* Pager */
+.art-slop .pager{left:50%;bottom:3.2cqw;width:30cqw;height:5.4cqw;margin-left:-15cqw}
+.art-slop .pager b{inset:0;text-align:center;font:600 3.4cqw/5.4cqw var(--mono,Consolas,monospace);letter-spacing:0;color:#f3f4fa;white-space:nowrap}
+.art-slop .pager i{top:50%;width:1.7cqw;height:1.7cqw;margin-top:-.85cqw;border:solid var(--lime);border-width:.42cqw .42cqw 0 0}
+.art-slop .prev{left:2.2cqw;transform:rotate(-135deg)}
+.art-slop .next{right:2.2cqw;transform:rotate(45deg)}
+
+/* Small frames: the logo and the pager grow, the covers move down a little */
+@container (max-width:420px){
+  .art-slop .logo{left:21cqw;width:58cqw;height:10.85cqw;top:4cqw}
+  .art-slop .flow{top:39.4cqw}
+  .art-slop .pager{width:40cqw;margin-left:-20cqw}
+  .art-slop .pager b{font-size:4.6cqw}
+}
+@container (max-width:200px){
+  .art-slop .logo{left:13cqw;width:74cqw;height:13.85cqw;top:3cqw}
+  .art-slop .flow{top:40.4cqw}
+  .art-slop .pager{width:56cqw;margin-left:-28cqw;height:8cqw;bottom:2.4cqw}
+  .art-slop .pager b{font-size:7.6cqw;line-height:8cqw}
+  .art-slop .pager i{width:2.6cqw;height:2.6cqw;margin-top:-1.3cqw;border-width:.8cqw .8cqw 0 0}
+}

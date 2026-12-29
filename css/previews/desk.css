@@ -1,0 +1,121 @@
+/* DESK R11: a light review desk. Sized in cqw. --ink is the colour of the current step, set by desk.js. */
+.art-desk{--ink:209 36 27;color:#16181d;
+  background:linear-gradient(160deg,#f7f9fc,#e6ebf3 58%,#d6dee9);opacity:0;transition:opacity .25s ease-out}
+.art-desk.ready{opacity:1}
+.art-desk::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(#8fa3bb30 1px,transparent 1px) 0 -1px/6.25cqw 6.25cqw,linear-gradient(90deg,#8fa3bb30 1px,transparent 1px) -1px 0/6.25cqw 6.25cqw;
+  mask:radial-gradient(70% 78% at 28% 52%,#000 20%,transparent)}
+.art-desk::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 max(1px,.12cqw) #7d8fa73d}
+.art-desk b{font-weight:inherit}
+.art-desk .glow{position:absolute;display:block;left:-14cqw;top:2cqw;width:80cqw;height:64cqw;
+  background:radial-gradient(closest-side,rgb(var(--ink)/.17),transparent)}
+
+.art-desk .name{position:absolute;left:5cqw;top:4.5cqw;display:flex;align-items:center;gap:1.5cqw;font-size:5.2cqw;font-weight:790;letter-spacing:-.045em}
+.art-desk .name img{width:7.8cqw;height:7.8cqw}
+
+/* the station */
+.art-desk .rig{position:absolute;display:block;left:0;top:7.6cqw;width:51cqw;height:51cqw}
+.art-desk .unit{position:absolute;inset:0;width:100%;height:100%}
+.art-desk .floor{position:absolute;display:block;left:4%;top:60%;width:98%;height:36%;transform:rotate(5deg);
+  background:radial-gradient(closest-side,#23324a73,#23324a2e 55%,transparent)}
+.art-desk .scan{position:absolute;display:block;top:8%;height:80%;width:.5cqw;margin-left:-.25cqw;border-radius:1cqw;opacity:0;
+  background:linear-gradient(transparent,#fff 16%,#fff 84%,transparent);box-shadow:0 0 1.2cqw .3cqw rgb(var(--ink)/.75),0 0 5cqw 1.4cqw rgb(var(--ink)/.35)}
+
+/* the passage */
+.art-desk .sheet{position:absolute;display:block;left:54.6cqw;top:4.5cqw;width:38cqw;height:59cqw;border-radius:.9cqw;background:linear-gradient(#fff,#fbfcfe);
+  box-shadow:0 .2cqw .5cqw #1c2a4224,0 2.2cqw 5.4cqw #1c2a4233}
+.art-desk .sheet.under{background:#eef2f7;box-shadow:0 1cqw 3cqw #1c2a4226}
+.art-desk .bar{position:absolute;display:block;height:1.05cqw;border-radius:1cqw;background:#d9dfe8}
+.art-desk .bar.dark{height:1.5cqw;background:#a9b3c2}
+.art-desk .stamp{position:absolute;display:block;left:4cqw;top:4.2cqw;width:10.5cqw;height:2cqw;border-radius:.5cqw;background:rgb(var(--ink))}
+.art-desk .code{position:absolute;display:block;right:4cqw;top:4.2cqw;width:4.6cqw;height:3.6cqw;
+  background:linear-gradient(90deg,#4a5464 0 12%,transparent 0 22%,#4a5464 0 42%,transparent 0 52%,#4a5464 0 60%,transparent 0 74%,#4a5464 0 82%,transparent 0 90%,#4a5464 0)}
+.art-desk .row{position:absolute;display:block;left:4cqw;right:3.2cqw;top:28.2cqw;height:5.8cqw;font:650 3.5cqw/5.8cqw var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.art-desk .gist{display:none}
+.art-desk .src{position:absolute;left:0;white-space:nowrap}
+.art-desk .fig{position:absolute;display:block;right:0;top:0;width:10.6cqw;height:100%;text-align:center;border-radius:1cqw;
+  background:rgb(var(--ink)/calc(.07 + var(--lit,1)*.07));box-shadow:0 0 0 .35cqw rgb(var(--ink)/calc(.22 + var(--lit,1)*.78))}
+.art-desk .fig b{position:absolute;inset:0;display:block}
+.art-desk .old{color:rgb(var(--ink))}
+.art-desk .new{color:#00704d}
+.art-desk .strike{position:absolute;left:-6%;top:0;width:112%;height:100%;overflow:visible;fill:none;stroke:#1858c9;stroke-width:.55cqw;stroke-linecap:round}
+.art-desk .strike path{vector-effect:non-scaling-stroke;stroke-dasharray:1 1}
+.art-desk .hand{position:absolute;left:-.6cqw;top:-6.2cqw;width:12cqw;height:auto;overflow:visible;fill:none;stroke:#1858c9;stroke-width:4.4;stroke-linecap:round;stroke-linejoin:round;
+  transform:translateY(calc(var(--drop,0)*6.4cqw)) rotate(calc((1 - var(--drop,0))*-5deg)) scale(calc(1 - var(--drop,0)*.22))}
+.art-desk .hand path{stroke-dasharray:1 1}
+
+.art-desk .tick{position:absolute;display:block;left:90cqw;top:32.6cqw;width:6cqw;height:6cqw;border-radius:50%;background:#009565;box-shadow:0 0 0 .5cqw #fff,0 1cqw 2cqw .3cqw #0b2f2447}
+.art-desk .tick i{position:absolute;display:block;inset:0;border-radius:50%;border:.5cqw solid #009565;opacity:0}
+.art-desk .tick svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.7;stroke-linecap:round;stroke-linejoin:round}
+.art-desk .tick path{stroke-dasharray:1 1}
+
+/* the finding */
+.art-desk .card{--say:5.7;position:absolute;display:block;left:5cqw;right:5cqw;top:54.4cqw;height:11.4cqw;overflow:hidden;border-radius:1.8cqw;background:#fff;
+  box-shadow:0 0 0 max(1px,.12cqw) #b9c5d680,0 1.4cqw 3.4cqw #1c2a422b}
+.art-desk .roll{position:absolute;display:block;top:0;height:300%}
+.art-desk .roll b{display:block;width:max-content;height:33.3333%;line-height:11.4cqw;white-space:nowrap}
+.art-desk .say{left:4cqw;font-size:4.3cqw;font-weight:730}
+.art-desk .say b:nth-child(1){color:#c2231a}
+.art-desk .say b:nth-child(2){color:#1858c9}
+.art-desk .say b:nth-child(3){color:#00704d}
+.art-desk .sum{right:4cqw;font-size:4.5cqw;font-weight:620;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.art-desk .sum b{margin-left:auto}
+.art-desk .sum i{font-style:normal;-webkit-text-stroke:.055em}      /* the fallback arrow is too light beside Inter */
+
+.art-desk .trace{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgb(var(--ink));stroke-linecap:round}
+.art-desk .trace path{stroke-width:.62;stroke-dasharray:1 1}
+.art-desk .trace .halo{stroke:#fff;stroke-opacity:.8;stroke-width:1.7}
+.art-desk .trace .from{fill:rgb(var(--ink));stroke:none}
+
+/* the rail: its stops sit under the thirds the pointer scrubs through */
+.art-desk .rail{position:absolute;display:block;left:16.667cqw;right:16.667cqw;top:70cqw;height:0}
+.art-desk .rail::before,.art-desk .done{content:"";position:absolute;display:block;left:0;top:-.3cqw;height:.6cqw;border-radius:1cqw}
+.art-desk .rail::before{width:100%;background:#aebacb}
+.art-desk .done{background:rgb(var(--ink))}
+.art-desk .stop{position:absolute;display:block}
+.art-desk .stop i{position:absolute;display:block;left:-1cqw;top:-1cqw;width:2cqw;height:2cqw;border-radius:50%;background:#eef2f7;box-shadow:inset 0 0 0 .5cqw #aebacb}
+.art-desk .stop.past i{background:rgb(var(--ink));box-shadow:none}
+.art-desk .stop b{position:absolute;left:0;top:2cqw;transform:translateX(-50%);font-size:3.5cqw;line-height:1.2;font-weight:560;color:#55606f;transition:color .15s}
+.art-desk .stop.on b{font-weight:700;color:rgb(var(--ink))}
+.art-desk .mark{position:absolute;display:block;width:3.4cqw;height:3.4cqw;margin:-1.7cqw;border-radius:50%;background:rgb(var(--ink));box-shadow:0 0 0 .55cqw #fff,0 .5cqw 1.6cqw .2cqw #1c2a4247}
+
+/* large: finer type, more air */
+@container (min-width:520px){
+  .art-desk .name{font-size:4.2cqw}
+  .art-desk .name img{width:6.4cqw;height:6.4cqw}
+  .art-desk .stop b{font-size:2.6cqw;top:2.2cqw}
+  .art-desk .say{font-size:3.7cqw}
+  .art-desk .sum{font-size:3.9cqw}
+}
+
+/* thumbnail: the finding on two lines, the rail folded into the card */
+@container (max-width:200px){
+  .art-desk .name{font-size:7.6cqw;left:4.5cqw;top:4cqw}
+  .art-desk .name img{width:9.6cqw;height:9.6cqw}
+  .art-desk .rig{top:9cqw;left:-1cqw;width:50cqw;height:50cqw}
+  .art-desk .sheet{left:57cqw;width:37cqw}
+  .art-desk .bar{height:1.5cqw}
+  .art-desk .code,.art-desk .bar:nth-of-type(6),.art-desk .bar:nth-of-type(5){display:none}
+  .art-desk .src{display:none}
+  .art-desk .gist{display:block;left:0;top:2.6cqw;width:7cqw;height:1.5cqw}
+  .art-desk .row{top:25cqw;height:9.4cqw;font-size:8cqw;line-height:9.4cqw}
+  .art-desk .fig b{top:.7cqw}
+  .art-desk .fig{width:22cqw;box-shadow:0 0 0 .7cqw rgb(var(--ink)/calc(.22 + var(--lit,1)*.78))}
+  .art-desk .hand{left:0;top:-10.4cqw;width:21cqw;stroke-width:6}
+  .art-desk .strike{stroke-width:1cqw}
+  .art-desk .tick{left:87cqw;top:22cqw;width:10cqw;height:10cqw}
+  .art-desk .card{--say:6.5;left:4cqw;right:4cqw;top:52cqw;height:23.4cqw;border-radius:2.8cqw}
+  .art-desk .roll b{line-height:1}
+  .art-desk .say{left:4cqw;font-size:6.8cqw}
+  .art-desk .say b{padding-top:3.1cqw}
+  .art-desk .sum{left:4cqw;right:auto;font-size:9cqw;font-weight:660}
+  .art-desk .sum b{margin:0;padding-top:11.4cqw}
+  .art-desk .trace path{stroke-width:1.1}
+  .art-desk .trace .halo{stroke-width:2.6}
+  .art-desk .trace .from{r:1.5px}
+  .art-desk .rail{left:75cqw;right:9.5cqw;top:58.4cqw}
+  .art-desk .stop b{display:none}
+  .art-desk .stop i{left:-1.6cqw;top:-1.6cqw;width:3.2cqw;height:3.2cqw;box-shadow:inset 0 0 0 .9cqw #aebacb}
+  .art-desk .rail::before,.art-desk .done{top:-.45cqw;height:.9cqw}
+  .art-desk .mark{width:5cqw;height:5cqw;margin:-2.5cqw}
+}
