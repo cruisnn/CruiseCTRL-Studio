@@ -179,7 +179,8 @@
       choose(next);
       goal.p = next;
       play = {from: now.p, time: time * (Math.abs(next - now.p) > 1.2 ? 1.1 : 1), show, start: null};
-      ctx.sfx(show && next === LAST ? "chime" : "tick");
+      ctx.sfx("press", {index});
+      if (show && next === LAST) ctx.sfx("chime", {gain:.46, delay:.08});
       run();
       return read();
     }
@@ -196,7 +197,7 @@
         if (held === null || Math.abs(x - held) > HOLD) {
           held = null; play = null;
           goal.p = scrub(x);
-          if (choose(Math.round(goal.p))) ctx.sfx("tick");
+          if (choose(Math.round(goal.p))) ctx.sfx("press", {index});
         }
         run();
       },

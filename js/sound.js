@@ -1,7 +1,7 @@
 "use strict";
 /* Every sound on the site, synthesised on demand. Off until the visitor turns it on: before that there is
    no AudioContext, no node and no timer, and play() returns at its first line.
-   play(name, opts): pluck {midi, gain, delay, string} · click · tick · static {dur} · chime · whoosh.
+   play(name, opts): pluck {midi, gain, delay, string} · click · tick · static {dur} · chime · whoosh · sleeve · press · card · pack · deal · shut.
    All of them take an optional gain (0 to 1) and delay (seconds). Unknown names do nothing. */
 (() => {
   const sound = CRUISE.sound;
@@ -111,6 +111,45 @@
   }
 
   const SOUNDS = {
+    // A vinyl sleeve slipping past the next cover.
+    sleeve(when, gain, opts) {
+      const band = filter("bandpass", 700, 1.35);
+      band.frequency.setValueAtTime(650 + (opts.index||0)*170, when);
+      band.frequency.exponentialRampToValueAtTime(3400, when+.086);
+      voice(noise(),when,when+.15,band,blip(when,gain*.47,.028,.027));
+      const pop = new OscillatorNode(audio,{type:"sine",frequency:345+(opts.index||0)*72});
+      pop.frequency.setValueAtTime(345+(opts.index||0)*72,when+.049);
+      pop.frequency.exponentialRampToValueAtTime(155,when+.11);
+      voice(pop,when+.049,when+.15,blip(when+.049,gain*.24,.002,.021));
+    },
+    // A key travel, a spring return and a heavier stamp on Verify.
+    press(when, gain, opts) {
+      const stamp = opts.index === 2;
+      const pitch = [910,1360,385][opts.index] || 910;
+      voice(noise(),when,when+.1,filter("bandpass",pitch,1.2),blip(when,gain*.8,.001,stamp ? .021:.009));
+      voice(noise(),when+.032,when+.105,filter("highpass",3600),blip(when+.032,gain*.17,.001,.006));
+      const stop = new OscillatorNode(audio,{type:"triangle",frequency:stamp?154:265});
+      voice(stop,when,when+.118,blip(when,gain*(stamp ? .52:.23),.002,.018));
+    },
+    // Short paper strokes. Schedule the deal and return on the audio clock.
+    card(when, gain) {
+      const brush = filter("bandpass",3700,.79);
+      brush.frequency.setValueAtTime(3700,when);
+      brush.frequency.exponentialRampToValueAtTime(850,when+.105);
+      voice(noise(),when,when+.14,brush,blip(when,gain*.41,.013,.026));
+      voice(noise(),when+.072,when+.14,filter("bandpass",1040,1.2),blip(when+.072,gain*.74,.001,.009));
+    },
+    pack(when,gain) {
+      SOUNDS.click(when,gain*.64);
+      SOUNDS.card(when+.11,gain);
+    },
+    deal(when,gain) {
+      [0,.057,.123].forEach((delay,i)=>SOUNDS.card(when+delay,gain*(.6+.13*i)));
+    },
+    shut(when,gain) {
+      SOUNDS.card(when,gain*.78);
+      SOUNDS.click(when+.26,gain*.83);
+    },
     pluck(when, gain, opts) {
       const midi = clamp(opts.midi, 28, 88, 52);
       const v = voice(new AudioBufferSourceNode(audio, {buffer: string(midi, audio.sampleRate)}), when, 0,

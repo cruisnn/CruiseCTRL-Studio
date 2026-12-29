@@ -179,7 +179,7 @@ sky.innerHTML=`<svg viewBox="0 0 800 630" preserveAspectRatio="xMidYMid slice">
 <g opacity=".16" fill="#7d6aee">${repeat(20,j=>'<path transform="rotate('+j*18+' 400 334)" d="M400 332L380 '+(-100+(j*79)%255)+'L416 '+(-85+(j*51)%188)+'Z"/>')}</g>
 ${repeat(47,j=>j%9?sparkle(10+(j*177)%780,4+(j*51)%608,.1+j%6*.05,'#c0b6ff'):sparkle(18+(j*163)%767,32+(j*159)%562,1.1,j%2?'#ffde6f':'#86faff'))}
 <ellipse cx="400" cy="562" rx="392" ry="59" fill="url(#ground)"/>
-${title(185,13,430)}
+<g class="cs-caption">${title(185,13,430)}</g>
 ${sparkle(161,83,1.63,'#ffdb6f')}${sparkle(638,66,1.55,'#ffe489')}
 </svg>`;
 
@@ -194,10 +194,145 @@ const cards = names.map((name, i) => {
   return item;
 });
 
+// The sleeve and the five real cards share an 800 by 630 design space.
+// A 330 x 452 x 82 tuck box surrounds the 300 x 420 cards.
+const rig = document.createElement("span");
+rig.className = "cs-rig";
+art.append(rig);
+rig.append(deck);
+function panel(name, html = "") {
+  const el = document.createElement("span");
+  el.className = "cs-" + name;
+  el.innerHTML = html;
+  rig.append(el);
+  return el;
+}
+panel("rear");
+panel("base");
+for (const side of ["left","right"]) {
+  panel("ear cs-ear-" + side);
+  panel("spine cs-" + side, `
+    <svg viewBox="0 0 82 452">
+      <path d="M10 12H72V440H10Z" stroke="#f9cf85" fill="none" stroke-width="3"/>
+      <path d="M16 18H66V434H16Z" stroke="#e1affc" fill="none"/>
+      <g transform="translate(41 226) rotate(-90)">${title(-129,-36,258)}</g>
+      ${sparkle(41,57,1.65,"#ffe3a4")}${sparkle(41,395,1.65,"#ffe3a4")}
+    </svg>`);
+}
+panel("lid", `<span class="cs-tuck"></span><span class="cs-seal">✦ ✦ ✦</span>`);
+panel("cover", `<svg viewBox="0 0 330 452">
+    <defs>
+      <linearGradient id="cs-gilt" x2=".73" y2="1">
+        <stop stop-color="#ffd680"/><stop offset=".21" stop-color="#fff6cc"/><stop offset=".47" stop-color="#f4a946"/>
+        <stop offset=".67" stop-color="#fff4ab"/><stop offset="1" stop-color="#ffbc58"/>
+      </linearGradient>
+      <linearGradient id="cs-wrap" x1=".18" y1="0" x2=".78" y2="1">
+        <stop stop-color="#4637a2"/><stop offset=".54" stop-color="#241954"/><stop offset="1" stop-color="#121338"/>
+      </linearGradient>
+      <radialGradient id="cs-orbit"><stop stop-color="#90fbff"/><stop offset=".45" stop-color="#5a78e6"/><stop offset="1" stop-color="#382582"/></radialGradient>
+      <linearGradient id="cs-film" x2=".93" y2=".28">
+        <stop stop-color="#ffdf93"/><stop offset=".35" stop-color="#ff91cc"/><stop offset=".7" stop-color="#a9baff"/><stop offset="1" stop-color="#92fff9"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#cs-wrap)" stroke="#9b8feb" stroke-width="3" d="M1 1H124Q165 50 206 1H329V451H1Z"/>
+    <path fill="none" stroke="url(#cs-gilt)" stroke-width="4" d="M15 41L40 15H119Q165 65 211 15H290L315 41V411L290 437H40L15 411Z"/>
+    <g fill="url(#cs-gilt)">
+      ${repeat(4,j=>`<g transform="translate(${j%2?330:0} ${j>1?452:0}) scale(${j%2?-1:1} ${j>1?-1:1})">
+        <path d="M9 9H33L9 33Z"/><path d="M28 75V45L45 28H86L48 34L34 49Z"/></g>`)}
+    </g>
+    <circle cx="165" cy="238" r="109" fill="url(#cs-orbit)" stroke="url(#cs-film)" stroke-width="4"/>
+    <circle cx="165" cy="238" r="117" fill="none" stroke="#f7d18a" stroke-width="3" stroke-dasharray="1 8"/>
+    <ellipse cx="165" cy="238" rx="149" ry="46" fill="none" stroke="url(#cs-film)" stroke-width="4" transform="rotate(-26 165 238)"/>
+    ${sparkle(54,165,1.45,"#ffdc79")}${sparkle(271,315,1.62,"#ffe6ad")}
+    ${sparkle(81,187,.63,"#fff")}${sparkle(285,261,.9,"#a4ffef")}
+    ${title(23,43,284)}
+    ${face(1,165,237,220)}
+    <path fill="url(#cs-gilt)" d="M26 375H62L70 382H260L268 375H304L267 390H63Z"/>
+    <text text-anchor="middle" x="165" y="419" font-size="20" font-weight="800" font-family="Arial,sans-serif" fill="#ffe5a4" letter-spacing="4">SKILL CARDS</text>
+  </svg>`);
+const lid = rig.querySelector(".cs-lid"), tuck = rig.querySelector(".cs-tuck");
+const caption = sky.querySelector(".cs-caption");
+const unit = n => (n/8).toFixed(3) + "cqw";
+const mix = (a,b,t) => a+(b-a)*t;
+function ramp(value,from,to) {
+  const t = Math.max(0,Math.min(1,(value-from)/(to-from)));
+  return t*t*(3-2*t);
+}
+
+// One reversible playhead keeps a quick enter, leave or close continuous.
+const PEEK = .42;
+let progress = 0, goal = 0, halt = null, hovered = false;
+let px = 0, py = 0, tx = 0, ty = 0;
+function drawBox() {
+  if(progress===0 && order.some((n,i)=>n!==initial[i])){
+    order=initial.slice();
+    layout(false);
+  }
+  const t = progress, open = ramp(t,0,.27), lift = ramp(t,.16,PEEK);
+  const draw = ramp(t,PEEK,.72), spread = ramp(t,.63,1);
+  const free = ramp(t,.45,.84);
+  const size = mix(.952-.226*lift,1,free);
+  const turn = (-24+lift*10+px*7)*(1-free);
+  const pitch = (-24+lift*10-py*7)*(1-free);
+  const yaw = (29-lift*12+px*12)*(1-free);
+  const y = (2+lift*55+py*6)*(1-free);
+  const exit = ramp(t,.43,.76);
+  const drop = unit(exit*660);
+  rig.style.transform = t === 1 ? "none" :
+    `perspective(162cqw) translate3d(${unit(px*21*(1-free))},${unit(y)},0) rotateZ(${turn}deg) rotateX(${pitch}deg) rotateY(${yaw}deg) scale3d(${size},${size},${size})`;
+  rig.style.setProperty("--drop",drop);
+  rig.style.setProperty("--fold",(90-123*ramp(t,.065,.25))+"deg");
+  rig.style.setProperty("--gleam",(60-32*px+lift*28)+"%");
+  lid.style.setProperty("--hinge",(90+102*open)+"deg");
+  tuck.style.transform = `rotateX(${-90+102*open}deg)`;
+  caption.style.opacity = spread;
+  rig.classList.toggle("dealt",t===1);
+  rig.classList.toggle("empty",exit===1);
+  order.forEach((i,n)=>{
+    const item=cards[i], [x,y,r,s]=slots[n], offset=n-2;
+    const side = Math.abs(offset)===1;
+    const angle = side ? offset*11*lift : 0;
+    const slip = side ? 186 : offset===0 ? 194 : 72*draw;
+    const dx = side ? offset*57 : 0;
+    const depth = 22-Math.abs(offset)*19;
+    const cx = mix(400+dx*lift,x,spread);
+    const cy = mix(315-slip*lift+(side?132:offset===0?112:0)*draw,y,spread);
+    item.style.setProperty("--packed",`translate3d(${unit(cx-x)},${unit(cy-y)},${unit(depth*(1-free))}) rotate(${mix(angle,r,spread)}deg) scale(${mix(.98,s,spread)})`);
+  });
+}
+let lastFrame=0;
+function animateBox(now,dt) {
+  if(lastFrame) dt = Math.min(150,now-lastFrame);
+  lastFrame=now;
+  const speed = goal > progress ? 1/990 : 1/785;
+  progress += Math.sign(goal-progress)*Math.min(Math.abs(goal-progress),dt*speed);
+  const ease = 1-Math.exp(-dt/91);
+  px = Math.abs(px-tx)<.001 ? tx : mix(px,tx,ease);
+  py = Math.abs(py-ty)<.001 ? ty : mix(py,ty,ease);
+  drawBox();
+  if(progress===goal && px===tx && py===ty){halt=null;return false;}
+  return true;
+}
+function settle() {
+  halt?.(); halt=null;
+  progress=goal; px=tx; py=ty;
+  drawBox();
+}
+function aim(next,x=0,y=0) {
+  goal=next;tx=x;ty=y;
+  if(!halt && (progress!==goal || px!==tx || py!==ty)){
+    lastFrame=0;
+    halt=ctx.loop(animateBox);
+    if(!halt)settle();
+  }
+}
+drawBox();
+
 function clearTilt(item) {
   for (const prop of ["--rx","--ry","--px","--py","--sx","--foil"]) item.style.removeProperty(prop);
 }
 function stop() {
+  settle();
   clearTilt(cards[order[2]]);
   for (const effect of art.getAnimations({subtree:true})) effect.cancel();
 }
@@ -234,11 +369,16 @@ function change() {
   return status();
 }
 function turn(dir) {
+  if (ctx.mode === "tile") { peek(0,0); return "CStacK card box"; }
+  settle();
+  ctx.sfx("card");
   if (dir > 0) order.push(order.shift());
   else order.unshift(order.pop());
   return change();
 }
 function inspect() {
+  settle();
+  ctx.sfx("card",{gain:.52});
   zoom = !zoom;
   return change();
 }
@@ -255,26 +395,39 @@ function click(event) {
   }
   down = null;
 }
+function blur() {
+  if (ctx.mode === "tile" && hovered) {hovered=false;aim(0);}
+}
+ctx.surface.addEventListener("blur", blur);
 ctx.surface.addEventListener("pointerdown", start);
 ctx.surface.addEventListener("click", click, true);
 
 function press(x,y) {
+  if(progress<1){settle();return status();}
   if (!x && !y) return inspect();
   const r = art.getBoundingClientRect();
   const hit = document.elementFromPoint(r.left+(x+1)*r.width/2, r.top+(y+1)*r.height/2);
   const slot = order.indexOf(cards.indexOf(hit?.closest(".cs-card")));
   if (slot === 2 || (zoom && slot < 0)) return inspect();
   if (slot < 0) return;
+  ctx.sfx("card");
   [order[2],order[slot]] = [order[slot],order[2]];
   return change();
 }
 
+function peek(x,y) {
+  if (!hovered) ctx.sfx("pack", {gain:.57});
+  hovered = true;
+  aim(PEEK,x,y);
+}
 layout(false);
 return {
   hint: "Move to tilt · Click the centre to inspect · ← → change cards",
   hintTouch: "Drag to tilt · Tap the centre to inspect or a side card to swap",
   pose(x,y) {
     if (ctx.reduced()) return;
+    if (ctx.mode === "tile") { peek(x,y); return; }
+    if (progress < 1) return;
     const item = cards[order[2]];
     const clamp = n => Math.min(1, Math.max(0,n));
     const sx = zoom ? 1.36 : slots[2][3];
@@ -287,7 +440,10 @@ return {
     item.style.setProperty("--foil", (u*70+v*30)+"%");
     item.style.setProperty("--sx", (94-74*u-14*v)+"%");
   },
-  rest() { clearTilt(cards[order[2]]); },
+  rest() {
+    clearTilt(cards[order[2]]);
+    if(ctx.mode==="tile"){hovered=false;aim(0);}
+  },
   step: turn,
   press,
   key(event) {
@@ -296,9 +452,14 @@ return {
     return true;
   },
   mode(m) {
-    if (m === "tile") {
+    hovered = false;
+    if (m === "stage") {
+      ctx.sfx("deal");
+      aim(1);
+    } else {
+      if(goal===1) ctx.sfx("shut");
+      aim(0);
       zoom = false;
-      order = initial.slice();
       layout(false);
     }
   },
@@ -313,6 +474,7 @@ return {
   stop,
   destroy() {
     stop();
+    ctx.surface.removeEventListener("blur", blur);
     ctx.surface.removeEventListener("pointerdown", start);
     ctx.surface.removeEventListener("click", click, true);
   }

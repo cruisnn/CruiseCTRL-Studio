@@ -68,7 +68,7 @@
       index = now;
       turn(false);
       pager.textContent = two(index + 1) + " / " + two(COUNT);
-      ctx.sfx("tick");
+      ctx.sfx("sleeve", {index});
       ctx.update();
     }
 
