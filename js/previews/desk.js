@@ -1,5 +1,5 @@
 "use strict";
-/* DESK R11: one finding, followed from mismatch to verified. Everything on screen is a function of one
+/* DESK 13: one finding, followed from mismatch to verified. Everything on screen is a function of one
    number p (0 Review, 1 Fix, 2 Verify). The pointer scrubs p; keys, clicks and the button play it on. */
 (() => {
   const STEPS = [
@@ -43,7 +43,7 @@
       <span class="card"><span class="roll say">${STEPS.map(s => `<b>${s.check}</b>`).join("")}</span><span class="roll sum">${STEPS.map(s => `<b>${s.sum.replace("→", "<i>→</i>")}</b>`).join("")}</span></span>
       <svg class="trace" viewBox="0 0 100 78.74" focusable="false"><path class="halo" pathLength="1"/><path class="line" pathLength="1"/><circle class="from" r=".95"/></svg>
       <span class="tick"><i></i><svg viewBox="0 0 24 24" focusable="false"><path pathLength="1" d="M6.4 12.6l3.9 3.9 7.4-8.6"/></svg></span>
-      <span class="name"><img src="${ctx.asset("desk.svg")}" alt="" draggable="false" decoding="async">DESK R11</span>
+      <span class="name"><img src="${ctx.asset("desk.svg")}" alt="" draggable="false" decoding="async">DESK 13</span>
       <span class="rail"><i class="done"></i>${STEPS.map((s, i) => `<span class="stop" style="left:${i * 50}%"><i></i><b>${s.name}</b></span>`).join("")}<i class="mark"></i></span>`;
     const $ = sel => art.querySelector(sel), all = sel => [...art.querySelectorAll(sel)];
     const units = all(".unit"), stops = all(".stop"), pen = all(".hand path"), rolls = all(".roll");

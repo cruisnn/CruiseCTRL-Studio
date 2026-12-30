@@ -1,4 +1,4 @@
-/* DESK R11: a light review desk. Sized in cqw. --ink is the colour of the current step, set by desk.js. */
+/* DESK 13: a light review desk. Sized in cqw. --ink is the colour of the current step, set by desk.js. */
 .art-desk{--ink:209 36 27;color:#16181d;
   background:linear-gradient(160deg,#f7f9fc,#e6ebf3 58%,#d6dee9);opacity:0;transition:opacity .25s ease-out}
 .art-desk.ready{opacity:1}
